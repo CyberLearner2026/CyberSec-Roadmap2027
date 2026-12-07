@@ -448,46 +448,206 @@ const APP_DATA = {
     {
       "id": 6,
       "moduleId": 3,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Linux & Windows Internals, Permissions, Bash, PowerShell & Active Directory",
-        "summary": "Planned in Part 2: System administration, logs, GPO, Kerberos/NTLM, and hardening.",
-        "sections": []
+        "summary": "Core system administration and hardening: Linux permissions, sudo and systemd, Windows AD, GPO, PowerShell and key security Event IDs.",
+        "sections": [
+          {
+            "heading": "1. Linux Permissions, sudoers, Services & Logs",
+            "paragraphs": [
+              "Linux separates ownership into user (u), group (g), and others (o), with read (r=4), write (w=2), and execute (x=1) bits. Misconfigured SUID/SGID binaries or overly broad sudo rules are classic privilege escalation vectors.",
+              "Services run under systemd (systemctl status, journalctl -u <service>), while authentication and system events appear in /var/log/auth.log, /var/log/syslog, or systemd journal."
+            ],
+            "bullets": [
+              "<strong>Least Privilege in sudo:</strong> Avoid NOPASSWD on broad shells or interpreters (such as python, vim, or find) that allow arbitrary command execution.",
+              "<strong>File Integrity & Ownership:</strong> Audit world-writable directories (/tmp, /var/tmp) and unexpected SUID binaries using find / -perm -4000 2>/dev/null."
+            ],
+            "code": "ls -la /etc/sudoers.d/\nfind / -perm -4000 -type f 2>/dev/null\njournalctl -u ssh --since \"1 hour ago\""
+          },
+          {
+            "heading": "2. Windows Active Directory, GPO, PowerShell & Security Event IDs",
+            "paragraphs": [
+              "Enterprise Windows environments centralize identity and policy in Active Directory (AD) using domains, Organizational Units (OUs), and Group Policy Objects (GPOs). Kerberos and NTLM handle authentication, so tiering administrative accounts (Tier 0/1/2) is essential.",
+              "SOC and DFIR analysts rely heavily on Windows Security logs—especially logon successes/failures, process creation, and new account creation."
+            ],
+            "bullets": [
+              "<strong>4624 & 4625:</strong> Successful and failed logons (inspect Logon Type such as Type 2 interactive, Type 3 network, Type 10 RDP).",
+              "<strong>4688 & 4720:</strong> Process creation (enable command-line logging) and creation of a new user account in AD/SAM."
+            ],
+            "code": "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 10\nGet-ADUser -Filter * | Select-Object SamAccountName, Enabled, LastLogonDate"
+          }
+        ],
+        "warning": "Never run daily administrative tasks or untrusted scripts as root or Domain Admin, and avoid granting Domain Admin rights to service accounts.",
+        "tip": "Always correlate authentication events (4624/4625) with process creation (4688) and source IP addresses to separate benign typos from brute-force or lateral movement."
       },
       "pl": {
         "title": "Administracja Linux i Windows, uprawnienia, Bash, PowerShell i Active Directory",
-        "summary": "Zaplanowane w Części 2: Administracja systemami, logi, GPO, Kerberos/NTLM i hardening.",
-        "sections": []
+        "summary": "Podstawy administracji i utwardzania systemów: uprawnienia Linux, sudo i systemd, Windows AD, GPO, PowerShell oraz kluczowe Event ID.",
+        "sections": [
+          {
+            "heading": "1. Uprawnienia Linux, sudoers, usługi i logi",
+            "paragraphs": [
+              "Linux dzieli uprawnienia na właściciela (u), grupę (g) i pozostałych (o) z bitami odczytu (r=4), zapisu (w=2) i wykonania (x=1). Błędnie skonfigurowane binaria SUID/SGID lub zbyt szerokie reguły sudo to częsta droga eskalacji uprawnień.",
+              "Usługami zarządza systemd (systemctl status, journalctl -u <usługa>), a logi uwierzytelniania i zdarzeń znajdują się m.in. w /var/log/auth.log, /var/log/syslog lub w dzienniku systemd."
+            ],
+            "bullets": [
+              "<strong>Najmniejsze uprawnienia w sudo:</strong> Unikaj NOPASSWD dla szerokich powłok lub interpreterów (np. python, vim, find), które pozwalają uruchamiać dowolne komendy.",
+              "<strong>Audyt plików i uprawnień:</strong> Sprawdzaj katalogi zapisywalne dla wszystkich oraz nietypowe binaria SUID poleceniem find / -perm -4000 2>/dev/null."
+            ],
+            "code": "ls -la /etc/sudoers.d/\nfind / -perm -4000 -type f 2>/dev/null\njournalctl -u ssh --since \"1 hour ago\""
+          },
+          {
+            "heading": "2. Windows Active Directory, GPO, PowerShell i kluczowe Event ID",
+            "paragraphs": [
+              "Środowiska firmowe Windows centralizują tożsamości i polityki w Active Directory (AD) z użyciem domen, jednostek organizacyjnych (OU) oraz obiektów GPO. Uwierzytelnianie opiera się m.in. na Kerberos i NTLM, dlatego ważny jest podział kont administracyjnych na warstwy (Tier 0/1/2).",
+              "W logach bezpieczeństwa Windows kluczowe są zdarzenia logowania, uruchamiania procesów oraz tworzenia nowych kont."
+            ],
+            "bullets": [
+              "<strong>4624 i 4625:</strong> Udane i nieudane logowania (zwracaj uwagę na Logon Type, np. Typ 2 interaktywne, Typ 3 sieciowe, Typ 10 RDP).",
+              "<strong>4688 i 4720:</strong> Utworzenie procesu (warto włączyć logowanie linii poleceń) oraz utworzenie nowego konta użytkownika."
+            ],
+            "code": "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 10\nGet-ADUser -Filter * | Select-Object SamAccountName, Enabled, LastLogonDate"
+          }
+        ],
+        "warning": "Nie wykonuj codziennej pracy na koncie root ani Domain Admin i nie nadawaj uprawnień Domain Admin kontom usługowym.",
+        "tip": "Łącz zdarzenia logowania (4624/4625) z tworzeniem procesów (4688) i adresami IP, aby odróżnić zwykłe pomyłki od ataków słownikowych lub ruchu bocznego."
       }
     },
     {
       "id": 7,
       "moduleId": 4,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Python, Bash, PowerShell, SQL, Git & Secure Coding Foundations",
-        "summary": "Planned in Part 2: Automation scripting, regex, input validation, and avoiding injection flaws.",
-        "sections": []
+        "summary": "Automation and defensive coding: log parsing in Python, safe subprocess execution, parameterized SQL queries, and Git secret hygiene.",
+        "sections": [
+          {
+            "heading": "1. Automation with Python, Bash & PowerShell",
+            "paragraphs": [
+              "Security analysts and engineers automate repetitive tasks—such as parsing firewall/web logs, normalizing IOCs, or checking baseline configurations—using Python, Bash, and PowerShell.",
+              "When invoking external tools from Python, avoid shell=True with untrusted input and pass arguments as a list to subprocess.run() to prevent command injection."
+            ],
+            "bullets": [
+              "<strong>Safe Subprocess Calls:</strong> Use list arguments ([\"ping\", \"-c\", \"1\", target]) rather than concatenating shell strings.",
+              "<strong>Defensive File & Path Handling:</strong> Validate paths and use pathlib.Path.resolve() to guard against directory traversal."
+            ],
+            "code": "import subprocess\nfrom pathlib import Path\n\nres = subprocess.run([\"uname\", \"-a\"], capture_output=True, text=True, check=True)\nprint(res.stdout.strip())"
+          },
+          {
+            "heading": "2. SQL Safety & Git Hygiene",
+            "paragraphs": [
+              "Building SQL queries via string concatenation allows attackers to manipulate query logic (SQL Injection). Always use parameterized queries (bound parameters) and enforce least-privileged database roles.",
+              "In Git repositories, committing API keys, private SSH keys, or .env files exposes secrets permanently in commit history even if deleted in a later commit."
+            ],
+            "bullets": [
+              "<strong>Parameterized Queries:</strong> Pass user values as separate parameters rather than interpolating strings into SQL.",
+              "<strong>Git Secrets Hygiene:</strong> Use .gitignore, store secrets in a vault/environment variables outside the repo, and scan commits before pushing."
+            ],
+            "code": "# Safe parameterized SQL example (Python sqlite3)\ncur.execute(\"SELECT id, role FROM users WHERE email = ?\", (user_email,))"
+          }
+        ],
+        "warning": "Never hardcode passwords, tokens, or private keys in source code or push .env files to GitHub.",
+        "tip": "Start every automation script with input validation, clear error handling, and small, testable functions before scaling it up."
       },
       "pl": {
         "title": "Python, Bash, PowerShell, SQL, Git i fundamenty bezpiecznego kodowania",
-        "summary": "Zaplanowane w Części 2: Automatyzacja, wyrażenia regularne, walidacja danych i bezpieczny kod.",
-        "sections": []
+        "summary": "Automatyzacja i bezpieczny kod: analiza logów w Pythonie, bezpieczne wywołania subprocess, zapytania parametryzowane SQL oraz higiena Git.",
+        "sections": [
+          {
+            "heading": "1. Automatyzacja w Pythonie, Bash i PowerShell",
+            "paragraphs": [
+              "Analitycy i inżynierowie bezpieczeństwa automatyzują powtarzalne czynności—np. parsowanie logów, porządkowanie wskaźników (IOC) czy kontrolę konfiguracji—za pomocą Pythona, Bash i PowerShell.",
+              "Uruchamiając zewnętrzne polecenia z poziomu Pythona, unikaj shell=True przy nieufnych danych i przekazuj argumenty jako listę do subprocess.run(), aby chronić się przed command injection."
+            ],
+            "bullets": [
+              "<strong>Bezpieczne subprocess:</strong> Przekazuj listę argumentów ([\"uname\", \"-a\"]) zamiast składać jeden ciąg znaków dla powłoki.",
+              "<strong>Ścieżki i pliki:</strong> Waliduj dane wejściowe i używaj pathlib.Path.resolve(), aby ograniczyć ryzyko path traversal."
+            ],
+            "code": "import subprocess\nfrom pathlib import Path\n\nres = subprocess.run([\"uname\", \"-a\"], capture_output=True, text=True, check=True)\nprint(res.stdout.strip())"
+          },
+          {
+            "heading": "2. Bezpieczny SQL i higiena pracy z Git",
+            "paragraphs": [
+              "Sklejanie zapytań SQL przez konkatenację ciągów znaków umożliwia atak SQL Injection. Zawsze stosuj zapytania parametryzowane oraz minimalne uprawnienia konta bazodanowego.",
+              "Wrzucenie kluczy API, kluczy prywatnych lub pliku .env do repozytorium Git sprawia, że sekret trafia do historii commitów—samo jego usunięcie w kolejnym commicie nie usuwa go z historii."
+            ],
+            "bullets": [
+              "<strong>Zapytania parametryzowane:</strong> Przekazuj wartości od użytkownika jako osobne parametry, a nie część treści zapytania SQL.",
+              "<strong>Higiena Git:</strong> Stosuj .gitignore, trzymaj sekrety w bezpiecznym menedżerze/zmiennych środowiskowych i sprawdzaj commity przed wysłaniem."
+            ],
+            "code": "# Bezpieczne zapytanie parametryzowane (Python sqlite3)\ncur.execute(\"SELECT id, role FROM users WHERE email = ?\", (user_email,))"
+          }
+        ],
+        "warning": "Nigdy nie wpisuj haseł, tokenów ani kluczy prywatnych na sztywno w kodzie ani nie wrzucaj plików .env na GitHuba.",
+        "tip": "Zadbaj w każdym skrypcie o walidację wejścia, obsługę błędów i małe, czytelne funkcje zamiast jednego długiego skryptu."
       }
     },
     {
       "id": 8,
       "moduleId": 5,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "CIA Triad, AuthN/AuthZ, Threat Modeling, Risk & Zero Trust",
-        "summary": "Planned in Part 2: Core security architecture, STRIDE, MFA, and vulnerability management.",
-        "sections": []
+        "summary": "Core security architecture: Confidentiality-Integrity-Availability, Authentication vs Authorization, STRIDE threat modeling, Risk Management, and Zero Trust.",
+        "sections": [
+          {
+            "heading": "1. CIA Triad, AuthN vs AuthZ & MFA",
+            "paragraphs": [
+              "Information security rests on three pillars: Confidentiality (preventing unauthorized disclosure via encryption and access control), Integrity (detecting/preventing unauthorized modification via hashes and signatures), and Availability (keeping systems resilient via backups and redundancy).",
+              "Authentication (AuthN) verifies who you are (passwords, FIDO2/WebAuthn passkeys, certificates), while Authorization (AuthZ) determines what you are allowed to access (RBAC, ABAC, least privilege)."
+            ],
+            "bullets": [
+              "<strong>Phishing-Resistant MFA:</strong> Hardware security keys and FIDO2 passkeys bind authentication to the legitimate domain origin, neutralizing adversary-in-the-middle (AiTM) phishing proxies.",
+              "<strong>Defense in Depth:</strong> Layer identity controls, network segmentation, endpoint hardening, and monitoring so no single failure compromises the organization."
+            ],
+            "code": "# Example: verifying file integrity with SHA-256\nsha256sum ubuntu-server.iso"
+          },
+          {
+            "heading": "2. STRIDE Threat Modeling, Risk & Zero Trust Architecture",
+            "paragraphs": [
+              "Threat modeling asks four questions: What are we building? What can go wrong? What are we going to do about it? Did we do a good job? STRIDE categorizes threats into Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege.",
+              "Zero Trust replaces implicit trust based on network location ('inside the VPN/LAN') with continuous verification of identity, device health, and least-privilege access per request."
+            ],
+            "bullets": [
+              "<strong>Risk Formula:</strong> Risk combines Threat, Vulnerability, and Business Impact—managed via Mitigate, Transfer, Accept, or Avoid.",
+              "<strong>Zero Trust Pillars:</strong> Verify explicitly, use least-privilege access, and assume breach."
+            ]
+          }
+        ],
+        "warning": "Treating internal network access (LAN or VPN) as automatically trusted allows attackers who phish one workstation to move laterally across servers.",
+        "tip": "Apply STRIDE early during system design—fixing an architectural authorization flaw before deployment is orders of magnitude cheaper than patching it in production."
       },
       "pl": {
         "title": "Triada CIA, AuthN/AuthZ, modelowanie zagrożeń, ryzyko i Zero Trust",
-        "summary": "Zaplanowane w Części 2: Fundamenty architektury bezpieczeństwa, STRIDE, MFA i zarządzanie podatnościami.",
-        "sections": []
+        "summary": "Fundamenty architektury bezpieczeństwa: Poufność-Integralność-Dostępność, AuthN vs AuthZ, modelowanie zagrożeń STRIDE, zarządzanie ryzykiem oraz Zero Trust.",
+        "sections": [
+          {
+            "heading": "1. Triada CIA, AuthN vs AuthZ oraz MFA",
+            "paragraphs": [
+              "Bezpieczeństwo informacji opiera się na trzech filarach: Poufności (ochrona przed nieuprawnionym ujawnieniem przez szyfrowanie i kontrolę dostępu), Integralności (ochrona przed nieautoryzowaną zmianą przez skróty i podpisy) oraz Dostępności (ciągłość działania dzięki kopiom zapasowym i redundancji).",
+              "Uwierzytelnianie (AuthN) potwierdza tożsamość (hasła, klucze FIDO2/WebAuthn, certyfikaty), natomiast Autoryzacja (AuthZ) określa, do jakich zasobów masz uprawnienia (RBAC, ABAC, zasada najmniejszych uprawnień)."
+            ],
+            "bullets": [
+              "<strong>MFA odporne na phishing:</strong> Klucze sprzętowe FIDO2/passkeys wiążą logowanie z konkretną domeną, chroniąc przed atakami proxy Adversary-in-the-Middle (AiTM).",
+              "<strong>Defense in Depth (Obrona w głąb):</strong> Łącz warstwy tożsamości, segmentacji sieci, utwardzania hostów i monitoringu, aby awaria jednej warstwy nie oznaczała pełnego przejęcia."
+            ],
+            "code": "# Przykład: weryfikacja integralności pliku za pomocą SHA-256\nsha256sum ubuntu-server.iso"
+          },
+          {
+            "heading": "2. Modelowanie zagrożeń STRIDE, ryzyko i Zero Trust",
+            "paragraphs": [
+              "Modelowanie zagrożeń porządkuje analizę systemu. Metodyka STRIDE dzieli zagrożenia na 6 kategorii: Spoofing (podszywanie się), Tampering (manipulacja danymi), Repudiation (wyparcie się działań), Information Disclosure (wyciek informacji), Denial of Service (odmowa usługi) oraz Elevation of Privilege (eskalacja uprawnień).",
+              "Architektura Zero Trust odrzuca domyślne zaufanie wynikające z lokalizacji w sieci ('wewnątrz LAN/VPN') i wymaga ciągłej weryfikacji tożsamości, stanu urządzenia oraz minimalnych uprawnień przy każdym żądaniu."
+            ],
+            "bullets": [
+              "<strong>Zarządzanie ryzykiem:</strong> Ryzyko wynika z połączenia zagrożenia, podatności i wpływu biznesowego—można je mitygować, transferować, akceptować lub unikać.",
+              "<strong>Zasady Zero Trust:</strong> Weryfikuj jawnie (Verify explicitly), stosuj najmniejsze uprawnienia i zakładaj naruszenie (Assume breach)."
+            ]
+          }
+        ],
+        "warning": "Traktowanie ruchu z sieci wewnętrznej lub VPN jako z góry zaufanego ułatwia atakującemu ruch boczny po przejęciu jednej stacji roboczej.",
+        "tip": "Stosuj modelowanie zagrożeń STRIDE już na etapie projektowania aplikacji—wykrycie błędu autoryzacji przed wdrożeniem jest wielokrotnie tańsze niż po incydencie."
       }
     },
     {
