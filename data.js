@@ -653,46 +653,202 @@ const APP_DATA = {
     {
       "id": 9,
       "moduleId": 6,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Ethical Hacking Methodology, Legal RoE, OSINT & Enumeration",
-        "summary": "Planned in Part 3: Scope/authorization, recon, service enumeration, and reporting.",
-        "sections": []
+        "summary": "Authorized testing workflow: Rules of Engagement (RoE), passive OSINT, active reconnaissance, service enumeration, and actionable reporting.",
+        "sections": [
+          {
+            "heading": "1. Authorization, Scope & Rules of Engagement (RoE)",
+            "paragraphs": [
+              "Ethical hacking and penetration testing always begin with explicit written authorization, clearly defined in-scope assets (domains, IP ranges, applications), and agreed Rules of Engagement (RoE) such as testing windows, permitted techniques, and emergency escalation contacts.",
+              "Scanning or probing systems outside scope—or without permission—is illegal and unethical regardless of intent."
+            ],
+            "bullets": [
+              "<strong>In-Scope vs Out-of-Scope:</strong> Verify exact CIDR blocks, subdomains, and third-party cloud/SaaS boundaries before sending a single packet.",
+              "<strong>Impact & Safety:</strong> Avoid destructive actions or disruptive Denial-of-Service tests unless explicitly approved in the RoE."
+            ],
+            "code": "# Verify target resolution and reachability before scoping checks\ndig +short target.example.com\nping -c 2 target.example.com"
+          },
+          {
+            "heading": "2. OSINT, Active Recon & Service Enumeration",
+            "paragraphs": [
+              "<strong>OSINT (Open-Source Intelligence)</strong> gathers publicly available data—such as DNS records, Certificate Transparency logs, public repositories, and exposed metadata—without touching target infrastructure directly.",
+              "<strong>Enumeration</strong> probes discovered hosts and ports to identify running services, banner versions, virtual hosts, and misconfigurations that guide targeted vulnerability validation."
+            ],
+            "bullets": [
+              "<strong>Passive vs Active Recon:</strong> Passive OSINT leaves no traffic on target servers; active port/service scans interact directly with target endpoints and appear in logs.",
+              "<strong>Evidence & Reporting:</strong> Document reproduction steps, affected assets, business impact, and concrete remediation for every finding."
+            ],
+            "code": "# Check TLS SANs / CT-style cert details and banner/headers safely\nopenssl s_client -connect target.example.com:443 -servername target.example.com </dev/null 2>/dev/null | openssl x509 -noout -text | grep -A1 \"Subject Alternative Name\""
+          }
+        ],
+        "warning": "Never test production systems without signed authorization and clear Rules of Engagement—even bug bounty programs enforce strict scope and rate limits.",
+        "tip": "Quality enumeration beats noisy blind scanning: understanding what service is listening and how it is configured prevents false positives and missed attack paths."
       },
       "pl": {
         "title": "Metodyka etycznego hackingu, prawo/RoE, OSINT i enumeracja",
-        "summary": "Zaplanowane w Części 3: Zakres upoważnienia, rekonesans, enumeracja usług i raportowanie.",
-        "sections": []
+        "summary": "Praca w ramach upoważnienia: zasady RoE i zakres testów, pasywny OSINT, aktywny rekonesans, enumeracja usług i raportowanie.",
+        "sections": [
+          {
+            "heading": "1. Upoważnienie, zakres testów i Rules of Engagement (RoE)",
+            "paragraphs": [
+              "Testy penetracyjne i etyczny hacking zaczynają się od pisemnej zgody, precyzyjnie określonego zakresu (domeny, zakresy IP, aplikacje) oraz zasad RoE (okna czasowe, dozwolone metody, kontakty awaryjne).",
+              "Skanowanie lub testowanie celów bez zgody albo poza ustalonym zakresem jest nielegalne niezależnie od intencji."
+            ],
+            "bullets": [
+              "<strong>Zakres (Scope):</strong> Weryfikuj dokładne adresy IP, podsieci CIDR, domeny oraz granice usług chmurowych/zewnętrznych przed rozpoczęciem działań.",
+              "<strong>Bezpieczeństwo testów:</strong> Unikaj działań destrukcyjnych i testów przeciążeniowych (DoS), chyba że zostały wyraźnie zatwierdzone w RoE."
+            ],
+            "code": "# Podstawowa weryfikacja nazwy i osiągalności celu\ndig +short cel.example.com\nping -c 2 cel.example.com"
+          },
+          {
+            "heading": "2. OSINT, aktywny rekonesans i enumeracja usług",
+            "paragraphs": [
+              "<strong>OSINT (biały wywiad)</strong> pozyskuje jawne informacje—np. rekordy DNS, wpisy certyfikatów, publiczne repozytoria czy metadane—bez wysyłania ruchu bezpośrednio do infrastruktury celu.",
+              "<strong>Enumeracja</strong> bada wykryte porty i usługi, aby ustalić wersje oprogramowania, nazwy wirtualnych hostów (vhosts) oraz błędne konfiguracje wymagające dalszej weryfikacji."
+            ],
+            "bullets": [
+              "<strong>Rekonesans pasywny vs aktywny:</strong> OSINT nie generuje ruchu do celu; skanowanie portów i usług zostawia ślad w logach i firewallach.",
+              "<strong>Raportowanie podatności:</strong> Dla każdego znaleziska opisuj kroki odtworzenia, podatny zasób, wpływ biznesowy oraz zalecenia naprawcze."
+            ],
+            "code": "# Podgląd nazw domenowych (SAN) z certyfikatu TLS serwera\nopenssl s_client -connect cel.example.com:443 -servername cel.example.com </dev/null 2>/dev/null | openssl x509 -noout -text | grep -A1 \"Subject Alternative Name\""
+          }
+        ],
+        "warning": "Nigdy nie testuj systemów produkcyjnych bez wyraźnego upoważnienia i zasad RoE — nawet w programach bug bounty obowiązują sztywne limity i wykluczenia.",
+        "tip": "Dokładna enumeracja jest ważniejsza niż głośne skanowanie na oślep: znajomość działającej usługi i jej konfiguracji ogranicza fałszywe alarmy i pomaga znaleźć realne ścieżki ataku."
       }
     },
     {
       "id": 10,
       "moduleId": 7,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Web & API Security: OWASP Top 10, SQLi, XSS, CSRF, IDOR & JWT",
-        "summary": "Planned in Part 3: How web vulnerabilities work and how to fix them at the root.",
-        "sections": []
+        "summary": "How high-impact web and API vulnerabilities arise—Broken Access Control/IDOR, SQL Injection, XSS, CSRF, and JWT pitfalls—and how to remediate them.",
+        "sections": [
+          {
+            "heading": "1. Broken Access Control (IDOR) & Injection (SQLi / XSS)",
+            "paragraphs": [
+              "<strong>Broken Access Control</strong>—including <strong>IDOR (Insecure Direct Object Reference)</strong>—occurs when an endpoint accesses a resource by ID (such as `/api/invoices/1042`) without verifying that the authenticated user is authorized to view or modify that specific record.",
+              "<strong>SQL Injection (SQLi)</strong> happens when untrusted input alters SQL syntax; <strong>Cross-Site Scripting (XSS)</strong> happens when untrusted data is rendered into HTML/JS without context-aware encoding or sanitization."
+            ],
+            "bullets": [
+              "<strong>Fix IDOR / Access Control:</strong> Enforce server-side object-level authorization checks on every request (never rely on hidden UI buttons or client IDs).",
+              "<strong>Fix SQLi & XSS:</strong> Use parameterized queries for SQL and contextual output encoding + strong Content Security Policy (CSP) for HTML/JS."
+            ],
+            "code": "# Safe parameterized query example (Node.js / pg style)\nawait db.query('SELECT id, email FROM users WHERE id = $1 AND tenant_id = $2', [userId, tenantId]);"
+          },
+          {
+            "heading": "2. CSRF, Authentication & JWT Token Pitfalls",
+            "paragraphs": [
+              "<strong>CSRF (Cross-Site Request Forgery)</strong> tricks a victim's browser into sending an unwanted state-changing request to an application where the user already has an active session cookie.",
+              "<strong>JWT (JSON Web Tokens)</strong> carry claims in Base64URL-encoded segments—they are encoded, not encrypted. Accepting `alg: none`, weak signing secrets, missing expiration (`exp`), or storing sensitive tokens insecurely creates serious auth flaws."
+            ],
+            "bullets": [
+              "<strong>CSRF Defenses:</strong> Use `SameSite=Lax` or `Strict` cookies, anti-CSRF tokens for state changes, and require explicit authorization headers where appropriate.",
+              "<strong>JWT Hardening:</strong> Explicitly allow only strong asymmetric/HMAC algorithms (e.g., RS256/ES256), validate `iss`, `aud`, and `exp`, and keep lifetimes short."
+            ]
+          }
+        ],
+        "warning": "Base64 / JWT payloads are easily decoded by anyone—never put secrets, passwords, or sensitive PII inside a JWT payload.",
+        "tip": "Always test authorization by switching accounts/roles on the same endpoint: authentication proves who you are, while authorization proves what you own."
       },
       "pl": {
         "title": "Bezpieczeństwo Web i API: OWASP Top 10, SQLi, XSS, CSRF, IDOR i JWT",
-        "summary": "Zaplanowane w Części 3: Mechanika luk webowych oraz skuteczna naprawa u źródła.",
-        "sections": []
+        "summary": "Mechanika kluczowych podatności webowych i API—Broken Access Control / IDOR, SQL Injection, XSS, CSRF oraz błędy JWT—i sposoby skutecznej naprawy.",
+        "sections": [
+          {
+            "heading": "1. Błędy kontroli dostępu (IDOR) oraz wstrzykiwanie (SQLi / XSS)",
+            "paragraphs": [
+              "<strong>Broken Access Control</strong>—w tym <strong>IDOR (Insecure Direct Object Reference)</strong>—występuje wtedy, gdy aplikacja lub API pobiera zasób po identyfikatorze (np. `/api/faktury/1042`), ale nie sprawdza po stronie serwera, czy zalogowany użytkownik ma prawo do tego konkretnego rekordu.",
+              "<strong>SQL Injection (SQLi)</strong> wynika ze sklejania zapytań SQL z nieufnymi danymi, a <strong>Cross-Site Scripting (XSS)</strong> z osadzania danych wejściowych w odpowiedzi HTML/JS bez właściwego kodowania kontekstowego."
+            ],
+            "bullets": [
+              "<strong>Naprawa IDOR i dostępu:</strong> Weryfikuj uprawnienia do konkretnego obiektu po stronie serwera przy każdym żądaniu (nie ufaj ukrytym przyciskom w interfejsie).",
+              "<strong>Naprawa SQLi i XSS:</strong> Stosuj zapytania parametryzowane do bazy danych oraz kodowanie wyjścia odpowiednie dla kontekstu i politykę CSP."
+            ],
+            "code": "# Bezpieczne zapytanie parametryzowane z kontrolą zakresu (tenant_id)\nawait db.query('SELECT id, email FROM users WHERE id = $1 AND tenant_id = $2', [userId, tenantId]);"
+          },
+          {
+            "heading": "2. CSRF, uwierzytelnianie i pułapki tokenów JWT",
+            "paragraphs": [
+              "<strong>CSRF (Cross-Site Request Forgery)</strong> zmusza przeglądarkę zalogowanego użytkownika do wysłania niepożądanego żądania zmieniającego stan z użyciem automatycznie dołączanych ciasteczek sesyjnych.",
+              "<strong>JWT (JSON Web Tokens)</strong> są zakodowane w Base64URL, a nie zaszyfrowane. Błędy takie jak akceptowanie `alg: none`, słabe klucze podpisu, brak weryfikacji daty ważności (`exp`) czy zbyt długi czas życia tokenu prowadzą do przejęcia kont."
+            ],
+            "bullets": [
+              "<strong>Ochrona przed CSRF:</strong> Używaj flagi `SameSite=Lax` lub `Strict` dla ciasteczek, tokenów anty-CSRF przy akcjach zmieniających stan oraz odpowiednich nagłówków.",
+              "<strong>Bezpieczny JWT:</strong> Na sztywno wymuszaj dozwolony algorytm podpisu, sprawdzaj `iss`, `aud` oraz `exp` i stosuj krótkie czasy życia tokenów."
+            ]
+          }
+        ],
+        "warning": "Zawartość ładunku (payload) tokenu JWT w Base64URL każdy może łatwo odczytać — nigdy nie umieszczaj w nim haseł, kluczy ani wrażliwych danych.",
+        "tip": "Testując kontrolę dostępu, zawsze sprawdzaj ten sam endpoint z perspektywy innego użytkownika lub niższej roli — samo zalogowanie nie oznacza jeszcze prawa do cudzego zasobu."
       }
     },
     {
       "id": 11,
       "moduleId": 8,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Network Security: Segmentation, Firewalls, IDS/IPS, VPN & Wireless",
-        "summary": "Planned in Part 3: Defense in Depth, DMZ design, WPA3, WireGuard, and DNS security.",
-        "sections": []
+        "summary": "Securing network perimeters and internal traffic: VLAN segmentation, stateful firewalls, IDS/IPS, WireGuard/IPsec VPNs, and WPA3.",
+        "sections": [
+          {
+            "heading": "1. Network Segmentation, Firewalls & IDS/IPS",
+            "paragraphs": [
+              "Flat networks let attackers move laterally easily once a single host is compromised. <strong>Segmentation</strong> (via VLANs, subnets, and firewall/security-group policies) separates workstations, servers, DMZ services, management interfaces, and IoT devices.",
+              "<strong>Stateful firewalls</strong> track connection state, while <strong>IDS/IPS</strong> (Intrusion Detection / Prevention Systems) inspect traffic for signatures, protocol anomalies, or behavioral indicators."
+            ],
+            "bullets": [
+              "<strong>Default Deny:</strong> Block traffic by default and explicitly allow only required source IP, destination IP, protocol, and port.",
+              "<strong>DMZ & Management Isolation:</strong> Place public-facing reverse proxies/web servers in a DMZ and isolate admin/BMC/IPMI interfaces on restricted management networks."
+            ],
+            "code": "# Example: check UFW firewall status and rules on Linux\nsudo ufw status verbose"
+          },
+          {
+            "heading": "2. VPNs (WireGuard / IPsec) & Wi-Fi Security (WPA3)",
+            "paragraphs": [
+              "<strong>VPNs</strong> create encrypted tunnels over untrusted networks. Modern protocols like <strong>WireGuard</strong> and properly configured <strong>IPsec</strong> provide strong authenticated encryption for site-to-site and remote access.",
+              "For wireless networks, prefer <strong>WPA3-Personal (SAE)</strong> or <strong>WPA3-Enterprise (802.1X / EAP-TLS)</strong> over legacy WPA2-TKIP or open guest networks without client isolation."
+            ],
+            "bullets": [
+              "<strong>Zero-Trust / MFA on Remote Access:</strong> Combine VPN/ZTNA gateways with MFA and device posture checks rather than relying on network access alone."
+            ]
+          }
+        ],
+        "warning": "Avoid leaving default `ALLOW ANY ANY` firewall rules or exposing management panels (SSH, RDP, databases, hypervisor UIs) directly to the internet.",
+        "tip": "Map your critical assets and data flows first—you cannot segment or monitor a network whose boundaries and trust zones are unclear."
       },
       "pl": {
         "title": "Bezpieczeństwo sieci: segmentacja, firewalle, IDS/IPS, VPN i Wi-Fi",
-        "summary": "Zaplanowane w Części 3: Obrona warstwowa, DMZ, WPA3, WireGuard i bezpieczeństwo DNS.",
-        "sections": []
+        "summary": "Ochrona sieci i ruchu wewnętrznego: segmentacja VLAN, zapory stanowe, IDS/IPS, tunele VPN (WireGuard/IPsec) oraz standard WPA3.",
+        "sections": [
+          {
+            "heading": "1. Segmentacja sieci, zapory sieciowe (Firewall) i IDS/IPS",
+            "paragraphs": [
+              "Płaska sieć ułatwia atakującemu ruch boczny po przejęciu pojedynczego komputera. <strong>Segmentacja</strong> (za pomocą VLAN-ów, podsieci i reguł firewalla) oddziela stacje robocze, serwery, strefę DMZ, sieci zarządzania oraz urządzenia IoT.",
+              "<strong>Zapory stanowe (stateful firewall)</strong> śledzą stan połączeń, a systemy <strong>IDS/IPS</strong> analizują ruch pod kątem sygnatur, anomalii protokołów i zachowań."
+            ],
+            "bullets": [
+              "<strong>Domyślna odmowa (Default Deny):</strong> Blokuj ruch domyślnie i zezwalaj wyłącznie na ściśle potrzebne adresy źródłowe, docelowe, protokoły i porty.",
+              "<strong>Strefa DMZ i sieć zarządzania:</strong> Wystawiane usługi publikuj w DMZ, a panele administracyjne i interfejsy zarządzania (BMC/IPMI) trzymaj w odizolowanej sieci."
+            ],
+            "code": "# Sprawdzenie stanu i reguł zapory UFW w Linuxie\nsudo ufw status verbose"
+          },
+          {
+            "heading": "2. Tunele VPN (WireGuard / IPsec) i bezpieczeństwo sieci Wi-Fi (WPA3)",
+            "paragraphs": [
+              "<strong>Sieci VPN</strong> tworzą szyfrowane tunele przez niezaufane sieci. Nowoczesne rozwiązania takie jak <strong>WireGuard</strong> oraz poprawnie skonfigurowany <strong>IPsec</strong> zapewniają silne szyfrowanie i uwierzytelnianie.",
+              "W sieciach bezprzewodowych stosuj <strong>WPA3-Personal (SAE)</strong> lub <strong>WPA3-Enterprise (802.1X / EAP-TLS)</strong> zamiast przestarzałego WPA2-TKIP oraz włączaj izolację klientów na sieciach gościnnych."
+            ],
+            "bullets": [
+              "<strong>Dodatkowe warstwy weryfikacji:</strong> Łącz dostęp zdalny (VPN / ZTNA) z MFA oraz kontrolą stanu urządzenia końcowego."
+            ]
+          }
+        ],
+        "warning": "Nie zostawiaj szerokich reguł zezwalających na cały ruch (`ALLOW ANY`) ani nie wystawiaj usług administracyjnych (SSH, RDP, bazy danych, panele zarządzania) bezpośrednio do internetu.",
+        "tip": "Najpierw narysuj mapę kluczowych zasobów i przepływów danych — skuteczna segmentacja i monitoring zaczynają się od jasnego podziału na strefy zaufania."
       }
     },
     {
