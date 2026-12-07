@@ -13,7 +13,7 @@ const APP_DATA = {
       "allModules": "All 16 Roadmap Modules",
       "backBtn": "← Back to Roadmap",
       "readyBadge": "Ready",
-      "soonBadge": "Part 2–4",
+      "soonBadge": "Ready",
       "doneBadge": "Done ✓",
       "markDone": "Mark Lesson as Completed",
       "markedDone": "Completed ✓ (Click to undo)",
@@ -42,7 +42,7 @@ const APP_DATA = {
       "allModules": "Wszystkie 16 modułów roadmapy",
       "backBtn": "← Wróć do mapy nauki",
       "readyBadge": "Gotowe",
-      "soonBadge": "Część 2–4",
+      "soonBadge": "Gotowe",
       "doneBadge": "Ukończono ✓",
       "markDone": "Oznacz lekcję jako ukończoną",
       "markedDone": "Ukończono ✓ (Kliknij, aby cofnąć)",
@@ -854,76 +854,292 @@ const APP_DATA = {
     {
       "id": 12,
       "moduleId": 9,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Security Operations (SOC): SIEM, Log Correlation, EDR/XDR & Incident Response",
-        "summary": "Planned in Part 4: Alert triage, MITRE ATT&CK concepts, containment, and recovery.",
-        "sections": []
+        "summary": "Blue Team operations: log ingestion and correlation in SIEM, EDR telemetry, MITRE ATT&CK mapping, and the 6-phase Incident Response lifecycle.",
+        "sections": [
+          {
+            "heading": "1. SIEM Log Correlation, EDR/XDR & Alert Triage",
+            "paragraphs": [
+              "A <strong>SIEM</strong> collects and normalizes logs from firewalls, identity providers (AD/Entra ID), DNS, proxies, and servers to correlate multi-step attack chains (for example, impossible-travel login followed by mailbox forwarding rule creation).",
+              "<strong>EDR/XDR</strong> monitors endpoint process trees, command-line arguments, registry/file modifications, and network sockets in real time—allowing analysts to isolate compromised hosts immediately."
+            ],
+            "bullets": [
+              "<strong>Triage Questions:</strong> Who (account/privilege), What (binary/command-line/hash), Where (host/IP), When (timeline), and Why (legitimate admin activity vs anomaly).",
+              "<strong>MITRE ATT&CK:</strong> Standard taxonomy of adversary Tactics (Initial Access, Persistence, Lateral Movement) and Techniques (e.g., T1059 Command and Scripting Interpreter)."
+            ]
+          },
+          {
+            "heading": "2. Incident Response (PICERL Lifecycle)",
+            "paragraphs": [
+              "Structured incident handling follows six phases: <strong>Preparation</strong>, <strong>Identification</strong>, <strong>Containment</strong> (short-term host/account isolation + long-term segmentation), <strong>Eradication</strong> (removing persistence, malware, and closing root-cause flaws), <strong>Recovery</strong> (clean rebuild/restore + monitoring), and <strong>Lessons Learned</strong>."
+            ],
+            "bullets": [
+              "<strong>Containment Caution:</strong> Never tip off an active intruder by deleting accounts prematurely before scoping all compromised credentials and persistence mechanisms."
+            ]
+          }
+        ],
+        "warning": "Rebooting or wiping an infected host before capturing volatile evidence (memory/network state) destroys critical forensic artifacts and may trigger destructive payloads.",
+        "tip": "Document every action with UTC timestamps during an incident—accurate timelines are essential for root-cause analysis and post-incident review."
       },
       "pl": {
         "title": "Operacje bezpieczeństwa (SOC): SIEM, korelacja logów, EDR/XDR i Incident Response",
-        "summary": "Zaplanowane w Części 4: Triage alertów, koncepcje MITRE ATT&CK, izolacja i odtwarzanie.",
-        "sections": []
+        "summary": "Praca zespołu Blue Team: zbieranie i korelacja logów w SIEM, telemetria EDR, mapowanie MITRE ATT&CK oraz cykl reagowania na incydenty PICERL.",
+        "sections": [
+          {
+            "heading": "1. Korelacja logów w SIEM, EDR/XDR i triage alertów",
+            "paragraphs": [
+              "System <strong>SIEM</strong> gromadzi i normalizuje logi z firewalli, systemów tożsamości (AD/Entra ID), DNS, proxy i serwerów, aby wykrywać wieloetapowe łańcuchy ataku (np. nietypowe logowanie z obcego kraju, a chwilę później utworzenie reguły przekierowania poczty).",
+              "<strong>EDR/XDR</strong> obserwuje na bieżąco drzewa procesów, argumenty linii poleceń, zmiany w rejestrze/plikach oraz połączenia sieciowe na stacjach końcowych, umożliwiając natychmiastową izolację zainfekowanego hosta."
+            ],
+            "bullets": [
+              "<strong>Pytania podczas triage:</strong> Kto (konto/uprawnienia), Co (plik/linia poleceń/hash), Gdzie (host/IP), Kiedy (oś czasu) oraz Dlaczego (planowana praca admina czy anomalia).",
+              "<strong>MITRE ATT&CK:</strong> Wspólna baza taktyk (Initial Access, Persistence, Lateral Movement) i technik atakujących (np. T1059 Command and Scripting Interpreter)."
+            ]
+          },
+          {
+            "heading": "2. Reagowanie na incydenty (Cykl PICERL)",
+            "paragraphs": [
+              "Uporządkowana obsługa incydentu obejmuje 6 etapów: <strong>Przygotowanie (Preparation)</strong>, <strong>Identyfikację (Identification)</strong>, <strong>Powstrzymanie (Containment)</strong> (izolacja hosta/konta), <strong>Usunięcie (Eradication)</strong> (usunięcie mechanizmów przetrwania i luki źródłowej), <strong>Odtworzenie (Recovery)</strong> oraz <strong>Wnioski (Lessons Learned)</strong>."
+            ],
+            "bullets": [
+              "<strong>Ostrożność przy Containment:</strong> Zanim zresetujesz pojedyncze hasło, ustal pełny zakres przejętych kont i metod utrzymania dostępu (persistence), aby nie spłoszyć atakującego."
+            ]
+          }
+        ],
+        "warning": "Restart lub przeinstalowanie zainfekowanego systemu przed zabezpieczeniem danych ulotnych (RAM, aktywne połączenia) niszczy kluczowe dowody śledcze.",
+        "tip": "Podczas incydentu zapisuj każdą czynność ze znacznikiem czasu w UTC — spójna oś czasu ułatwia ustalenie wektora wejścia i raport końcowy."
       }
     },
     {
       "id": 13,
       "moduleId": 10,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Digital Forensics (DFIR) & Malware Analysis Foundations",
-        "summary": "Planned in Part 4: Order of volatility, RAM/disk evidence, and safe static analysis.",
-        "sections": []
+        "summary": "Evidence preservation, Order of Volatility (RFC 3227), chain of custody, and safe static vs dynamic malware triage.",
+        "sections": [
+          {
+            "heading": "1. Order of Volatility & Evidence Integrity",
+            "paragraphs": [
+              "Digital evidence vanishes quickly. Following RFC 3227, collect from most volatile to least volatile: CPU registers/cache → RAM (running processes, network sockets, decrypted keys) → swap/pagefile → disk images → remote logs and backups.",
+              "Always acquire forensic images onto clean media, compute cryptographic hashes (SHA-256) immediately, and analyze read-only copies rather than original evidence."
+            ],
+            "bullets": [
+              "<strong>Chain of Custody:</strong> Log who collected, transferred, stored, or analyzed each artifact, with timestamps and SHA-256 hashes."
+            ]
+          },
+          {
+            "heading": "2. Safe Static & Dynamic Malware Triage",
+            "paragraphs": [
+              "<strong>Static analysis</strong> inspects a suspicious binary without executing it—checking file type/magic bytes, SHA-256 hashes, printable strings, imported DLL/API functions, PE sections, and high entropy (indicating packing/encryption).",
+              "<strong>Dynamic analysis</strong> executes the sample inside an isolated, snapshot-backed VM with fake/monitored network services to observe file writes, registry persistence, and C2 traffic."
+            ],
+            "code": "# Basic safe static inspection commands on Linux\nfile suspicious.bin\nsha256sum suspicious.bin\nstrings -n 6 suspicious.bin | head -n 30"
+          }
+        ],
+        "warning": "Never detonate unknown samples on a host connected to your real LAN, shared folders, or bridged corporate/home internet.",
+        "tip": "High section entropy (close to 8.0) combined with minimal imports often signals a packed or obfuscated executable."
       },
       "pl": {
         "title": "Informatyka śledcza (DFIR) i podstawy analizy malware",
-        "summary": "Zaplanowane w Części 4: Kolejność ulotności danych, RAM/dysk i bezpieczna analiza statyczna.",
-        "sections": []
+        "summary": "Zabezpieczanie dowodów, kolejność ulotności danych (RFC 3227), łańcuch dowodowy oraz bezpieczna analiza statyczna i dynamiczna malware.",
+        "sections": [
+          {
+            "heading": "1. Kolejność ulotności danych (Order of Volatility) i integralność",
+            "paragraphs": [
+              "Dane cyfrowe znikają bardzo szybko. Zgodnie z RFC 3227 zabezpieczamy je od najbardziej do najmniej ulotnych: rejestry/cache CPU → pamięć RAM (aktywne procesy, gniazda sieciowe, klucze w pamięci) → plik wymiany → obrazy dysków → logi zdalne i kopie zapasowe.",
+              "Twórz kopie binarne na czystych nośnikach, natychmiast obliczaj skróty SHA-256 i prowadź analizę wyłącznie na kopii roboczej."
+            ],
+            "bullets": [
+              "<strong>Chain of Custody (Łańcuch dowodowy):</strong> Dokumentuj kto, kiedy i w jakim celu zabezpieczał, przekazywał lub badał dany dowód wraz z jego sumą SHA-256."
+            ]
+          },
+          {
+            "heading": "2. Bezpieczna analiza statyczna i dynamiczna malware",
+            "paragraphs": [
+              "<strong>Analiza statyczna</strong> bada podejrzany plik bez jego uruchamiania: sprawdza typ pliku i bajty magiczne, hash SHA-256, czytelne ciągi znaków (`strings`), importowane funkcje API/DLL oraz entropię sekcji (wysoka entropia sugeruje pakowanie lub szyfrowanie).",
+              "<strong>Analiza dynamiczna</strong> polega na uruchomieniu próbki w odizolowanej maszynie wirtualnej ze snapshotem i symulowaną siecią, aby zaobserwować tworzone pliki, wpisy autostartu i ruch C2."
+            ],
+            "code": "# Podstawowe polecenia bezpiecznej analizy statycznej w Linuxie\nfile podejrzany.bin\nsha256sum podejrzany.bin\nstrings -n 6 podejrzany.bin | head -n 30"
+          }
+        ],
+        "warning": "Nigdy nie uruchamiaj podejrzanych plików na komputerze podłączonym do domowej/firmowej sieci ani z włączonymi folderami współdzielonymi VM.",
+        "tip": "Wysoka entropia sekcji pliku (bliska 8.0) połączona z małą liczbą zwykłych importów często wskazuje na spakowany lub zaciemniony plik wykonywalny."
       }
     },
     {
       "id": 14,
       "moduleId": 11,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Cloud, Containers & DevSecOps Security (AWS/Azure/GCP, IAM, Kubernetes)",
-        "summary": "Planned in Part 4: Shared responsibility, least-privilege IAM, and CI/CD hardening.",
-        "sections": []
+        "summary": "Shared Responsibility Model, cloud IAM least privilege, public storage pitfalls, container hardening, and CI/CD pipeline security.",
+        "sections": [
+          {
+            "heading": "1. Shared Responsibility & Cloud IAM",
+            "paragraphs": [
+              "Cloud providers secure security <em>of</em> the cloud (physical data centers, hypervisors, global network), while customers remain responsible for security <em>in</em> the cloud (IAM identities, data encryption, security groups, OS patches, and application code).",
+              "In cloud environments, <strong>Identity is the new perimeter</strong>: overly broad IAM roles (`*` wildcards), long-lived static access keys, and public object storage buckets (S3/Blob/GCS) are leading causes of cloud breaches."
+            ],
+            "bullets": [
+              "<strong>Short-Lived Credentials:</strong> Prefer temporary IAM roles / OIDC federation over hardcoded static API keys.",
+              "<strong>IMDSv2 & Metadata Protection:</strong> Require IMDSv2 on cloud VMs to mitigate SSRF-based credential theft."
+            ]
+          },
+          {
+            "heading": "2. Container & DevSecOps Security",
+            "paragraphs": [
+              "Containers are not full security sandboxes by default. Build minimal images, run processes as non-root users, drop unnecessary Linux capabilities, and scan images + dependencies (SBOM / SCA) in CI/CD before deployment."
+            ],
+            "code": "# Dockerfile hardening essentials\nFROM python:3.12-slim\nRUN useradd -r -u 10001 appuser\nUSER appuser"
+          }
+        ],
+        "warning": "Never grant wildcard permissions (`Action: \"*\"`, `Resource: \"*\"`) in production IAM policies or leave storage buckets publicly readable.",
+        "tip": "Integrate secret scanning, SAST, and dependency vulnerability checks directly into pull-request CI pipelines so flaws are caught before merge."
       },
       "pl": {
         "title": "Bezpieczeństwo chmury, kontenerów i DevSecOps (AWS/Azure/GCP, IAM, Kubernetes)",
-        "summary": "Zaplanowane w Części 4: Współdzielona odpowiedzialność, IAM i bezpieczeństwo CI/CD.",
-        "sections": []
+        "summary": "Model współdzielonej odpowiedzialności, zasada najmniejszych uprawnień w IAM, zabezpieczanie kontenerów oraz automatyzacja DevSecOps w CI/CD.",
+        "sections": [
+          {
+            "heading": "1. Model współdzielonej odpowiedzialności i Cloud IAM",
+            "paragraphs": [
+              "Dostawca chmury odpowiada za bezpieczeństwo <em>samej chmury</em> (centra danych, sprzęt, hipernadzorcy), natomiast klient odpowiada za bezpieczeństwo <em>w chmurze</em> (tożsamości IAM, szyfrowanie danych, reguły sieciowe, aktualizacje systemów i kod aplikacji).",
+              "W chmurze <strong>tożsamość jest nowym perymetrem</strong>: zbyt szerokie uprawnienia IAM (`*`), długowieczne statyczne klucze dostępu oraz publiczne zasobniki danych (S3 / Blob / GCS) to najczęstsze przyczyny wycieków."
+            ],
+            "bullets": [
+              "<strong>Krótkowieczne poświadczenia:</strong> Stosuj tymczasowe role IAM i federację OIDC zamiast statycznych kluczy API.",
+              "<strong>Ochrona metadanych (IMDSv2):</strong> Wymuszaj IMDSv2 na instancjach chmurowych, aby ograniczyć skutki podatności SSRF."
+            ]
+          },
+          {
+            "heading": "2. Bezpieczeństwo kontenerów i DevSecOps",
+            "paragraphs": [
+              "Kontener domyślnie współdzieli jądro hosta. Używaj minimalnych obrazów bazowych, uruchamiaj aplikację jako użytkownik bez uprawnień `root`, ograniczaj uprawnienia (Linux capabilities) i skanuj obrazy oraz zależności w pipeline CI/CD."
+            ],
+            "code": "# Podstawowy hardening obrazu w Dockerfile\nFROM python:3.12-slim\nRUN useradd -r -u 10001 appuser\nUSER appuser"
+          }
+        ],
+        "warning": "Nie nadawaj uprawnień typu `*` (`Action: \"*\"`, `Resource: \"*\"`) w produkcyjnych politykach IAM ani nie zostawiaj publicznych bucketów z danymi.",
+        "tip": "Włącz automatyczne skanowanie sekretów, analizę statyczną (SAST) i kontrolę zależności już na etapie Pull Requesta w CI/CD."
       }
     },
     {
       "id": 15,
       "moduleId": 12,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Cryptography, PKI, TLS Certificates & Key Management",
-        "summary": "Planned in Part 4: AES, RSA/ECC, SHA-256, Argon2id, X.509 chains, and secret storage.",
-        "sections": []
+        "summary": "Practical applied cryptography: AEAD symmetric encryption (AES-GCM), asymmetric RSA/ECC, password hashing (Argon2id), X.509 PKI, and key lifecycle.",
+        "sections": [
+          {
+            "heading": "1. Symmetric vs Asymmetric Encryption & Hashing",
+            "paragraphs": [
+              "<strong>Symmetric encryption</strong> uses one shared secret key for fast bulk data protection—use authenticated modes like <strong>AES-256-GCM</strong> or <strong>ChaCha20-Poly1305</strong> (which guarantee both confidentiality and integrity).",
+              "<strong>Asymmetric cryptography</strong> (RSA, ECDSA, Ed25519, X25519) uses a public/private key pair for digital signatures and key exchange. <strong>Cryptographic hashes</strong> (SHA-256) are one-way digests; for passwords, always use slow, salted memory-hard algorithms like <strong>Argon2id</strong> or <strong>bcrypt</strong>."
+            ],
+            "bullets": [
+              "<strong>Never Roll Your Own Crypto:</strong> Rely on vetted libraries and modern protocols (TLS 1.3) rather than custom ciphers or ECB mode."
+            ]
+          },
+          {
+            "heading": "2. Public Key Infrastructure (PKI), X.509 & Key Management",
+            "paragraphs": [
+              "<strong>PKI</strong> binds public keys to domain or device identities via digitally signed <strong>X.509 certificates</strong> issued by trusted Certificate Authorities (CAs). Modern setups automate short-lived TLS certificate issuance and renewal (ACME / Let's Encrypt) and store private keys in HSMs or cloud KMS."
+            ],
+            "code": "# Generate a modern Ed25519 SSH key pair\nssh-keygen -t ed25519 -C \"analyst@lab\""
+          }
+        ],
+        "warning": "Never store passwords with plain MD5, SHA-1, or unsalted SHA-256, and never reuse nonces/IVs with the same AES-GCM key.",
+        "tip": "Separate encryption keys from encrypted data and automate certificate/key rotation so expired certs never cause outages."
       },
       "pl": {
         "title": "Kryptografia, PKI, certyfikaty TLS i zarządzanie kluczami",
-        "summary": "Zaplanowane w Części 4: AES, RSA/ECC, SHA-256, Argon2id, łańcuch X.509 i sekrety.",
-        "sections": []
+        "summary": "Praktyczna kryptografia stosowana: szyfrowanie symetryczne AEAD (AES-GCM), asymetryczne RSA/ECC, hashowanie haseł (Argon2id), PKI X.509 i cykl życia kluczy.",
+        "sections": [
+          {
+            "heading": "1. Szyfrowanie symetryczne, asymetryczne oraz funkcje skrótu",
+            "paragraphs": [
+              "<strong>Szyfrowanie symetryczne</strong> używa jednego wspólnego klucza do szybkiego szyfrowania dużych ilości danych — stosuj tryby uwierzytelnione (AEAD), takie jak <strong>AES-256-GCM</strong> lub <strong>ChaCha20-Poly1305</strong>, które zapewniają jednocześnie poufność i integralność.",
+              "<strong>Kryptografia asymetryczna</strong> (RSA, ECDSA, Ed25519, X25519) wykorzystuje parę klucz publiczny/prywatny do podpisów cyfrowych i uzgadniania kluczy. <strong>Skróty kryptograficzne</strong> (SHA-256) są jednokierunkowe; do przechowywania haseł używaj wyłącznie algorytmów z solą, takich jak <strong>Argon2id</strong> lub <strong>bcrypt</strong>."
+            ],
+            "bullets": [
+              "<strong>Nie twórz własnych algorytmów:</strong> Korzystaj ze sprawdzonych bibliotek i aktualnych protokołów (TLS 1.3), unikając przestarzałego trybu ECB."
+            ]
+          },
+          {
+            "heading": "2. Infrastruktura klucza publicznego (PKI), X.509 i zarządzanie kluczami",
+            "paragraphs": [
+              "<strong>PKI</strong> wiąże klucz publiczny z tożsamością domeny lub urządzenia za pomocą podpisanych <strong>certyfikatów X.509</strong> wydawanych przez zaufane urzędy certyfikacji (CA). W praktyce stosuj automatyczne odnawianie certyfikatów (ACME) oraz bezpieczne przechowywanie kluczy prywatnych w KMS lub HSM."
+            ],
+            "code": "# Generowanie nowoczesnej pary kluczy SSH Ed25519\nssh-keygen -t ed25519 -C \"analyst@lab\""
+          }
+        ],
+        "warning": "Nigdy nie przechowuj haseł użytkowników jako zwykłe MD5, SHA-1 ani czyste SHA-256 bez soli i dedykowanej funkcji KDF (Argon2id/bcrypt).",
+        "tip": "Oddzielaj klucze szyfrujące od zaszyfrowanych danych i automatyzuj rotację certyfikatów TLS, aby uniknąć awarii przez wygasły certyfikat."
       }
     },
     {
       "id": 16,
       "moduleId": 16,
-      "ready": false,
+      "ready": true,
       "en": {
         "title": "Advanced Security, Essential Tools, Certifications, Labs & Career Plan",
-        "summary": "Planned in Part 4: Red/Blue/Purple teams, AI/Supply Chain risks, lab projects, and career roadmap.",
-        "sections": []
+        "summary": "Completing the 2027 roadmap: AI/LLM & Supply Chain risks, Red/Blue/Purple teaming, home lab portfolio projects, certifications, and career paths.",
+        "sections": [
+          {
+            "heading": "1. AI/LLM Security, Supply Chain & Red/Blue/Purple Teams",
+            "paragraphs": [
+              "Modern security practitioners also defend AI-enabled systems against <strong>prompt injection</strong>, insecure tool/plugin execution, sensitive training/RAG data leakage, and software <strong>supply chain</strong> compromises (malicious packages, compromised CI/CD runners).",
+              "<strong>Red Teams</strong> emulate real-world adversaries, <strong>Blue Teams</strong> detect, defend, and respond, and <strong>Purple Teams</strong> collaborate directly to turn offensive findings into verified SIEM/EDR detections."
+            ],
+            "bullets": [
+              "<strong>Core Toolchain:</strong> Wireshark, tcpdump, Nmap, Burp Suite, Suricata/Zeek, Sysmon, Splunk/Elastic/Wazuh, YARA, CyberChef, and Git."
+            ]
+          },
+          {
+            "heading": "2. Hands-On Home Lab Portfolio & Career Roadmap",
+            "paragraphs": [
+              "Hiring managers value demonstrable hands-on projects over passive reading. Build a compact home lab (VirtualBox/Proxmox) with an Active Directory domain, Linux web server, pfSense/OPNsense firewall, and a SIEM (Wazuh/Elastic) collecting Sysmon and auth logs.",
+              "Document 3–4 reproducible lab write-ups on GitHub: network packet analysis, Active Directory hardening + detection rules, web vulnerability remediation, and an incident response walkthrough."
+            ],
+            "bullets": [
+              "<strong>Entry & Intermediate Certifications:</strong> CompTIA Security+, Network+, Blue Team Level 1 (BTL1), eJPT / PNPT, and vendor cloud security fundamentals."
+            ]
+          }
+        ],
+        "warning": "Collecting certificates without practical troubleshooting, Linux/Windows fluency, and clear communication skills will stall technical interviews.",
+        "tip": "Pick one primary track first (SOC/Blue Team, AppSec, Cloud Security, or Pentesting), build 3 documented lab projects in that domain, and practice explaining both the attack and the fix."
       },
       "pl": {
         "title": "Zaawansowane tematy, narzędzia, certyfikaty, projekty lab i ścieżki kariery",
-        "summary": "Zaplanowane w Części 4: Red/Blue/Purple Team, bezpieczeństwo AI, projekty w labie i plan kariery.",
-        "sections": []
+        "summary": "Domknięcie ścieżki 2027: bezpieczeństwo AI/LLM i łańcucha dostaw, Red/Blue/Purple Team, projekty w domowym labie, certyfikaty oraz plan kariery.",
+        "sections": [
+          {
+            "heading": "1. Bezpieczeństwo AI/LLM, łańcuch dostaw i zespoły Red/Blue/Purple",
+            "paragraphs": [
+              "Współcześni specjaliści zabezpieczają także systemy AI przed atakami <strong>prompt injection</strong>, niekontrolowanym wywoływaniem narzędzi przez modele, wyciekiem danych z baz wiedzy (RAG) oraz atakami na <strong>łańcuch dostaw oprogramowania</strong> (zainfekowane biblioteki i środowiska CI/CD).",
+              "<strong>Red Team</strong> symuluje działania realnych atakujących, <strong>Blue Team</strong> wykrywa zagrożenia i broni infrastruktury, a <strong>Purple Team</strong> łączy oba podejścia, przekładając scenariusze ataku na skuteczne reguły detekcji."
+            ],
+            "bullets": [
+              "<strong>Kluczowe narzędzia:</strong> Wireshark, tcpdump, Nmap, Burp Suite, Suricata/Zeek, Sysmon, Wazuh/Elastic/Splunk, YARA, CyberChef oraz Git."
+            ]
+          },
+          {
+            "heading": "2. Domowy lab, portfolio projektowe i ścieżka kariery",
+            "paragraphs": [
+              "W rekrutacji najbardziej liczą się udokumentowane umiejętności praktyczne. Zbuduj własny lab (VirtualBox / Proxmox) z kontrolerem domeny Active Directory, serwerem Linux, zaporą OPNsense/pfSense oraz systemem SIEM (np. Wazuh lub Elastic) zbierającym logi Sysmon i autoryzacji.",
+              "Opublikuj na GitHubie 3–4 czytelne raporty z własnych ćwiczeń: analizę ruchu sieciowego PCAP, detekcję ataków w AD, naprawę luk aplikacji webowej oraz pełny scenariusz Incident Response."
+            ],
+            "bullets": [
+              "<strong>Popularne certyfikaty:</strong> CompTIA Security+, Network+, Blue Team Level 1 (BTL1), eJPT / PNPT oraz certyfikacje bezpieczeństwa chmury."
+            ]
+          }
+        ],
+        "warning": "Same certyfikaty bez praktycznej znajomości Linuxa, Windowsa, sieci i umiejętności jasnego opisania problemu nie wystarczą podczas rozmowy technicznej.",
+        "tip": "Wybierz jedną główną specjalizację na start (SOC/Blue Team, AppSec, Cloud Security lub Pentesting), zrealizuj 3 udokumentowane projekty w labie i ćwicz tłumaczenie zarówno mechanizmu ataku, jak i sposobu obrony."
       }
     }
   ],
