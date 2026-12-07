@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>CyberSec Roadmap 2027 — EN / PL</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">2027</span>
+        <div>
+          <h1 id="appTitle">CyberSec Roadmap</h1>
+          <p id="appSubtitle" class="subtitle">From Zero to Practitioner • EN / PL</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="langToggle" class="lang-btn" aria-label="Switch language">
+          <span id="langFlag">🇬🇧</span> <span id="langLabel">EN → PL</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="learn" id="tabLearn">📘 Learn</button>
+      <button class="tab-btn" data-tab="cheats" id="tabCheats">⚡ Ports & Commands</button>
+      <button class="tab-btn" data-tab="practice" id="tabPractice">🎯 Practice (20 Q)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- PROGRESS BAR -->
+    <section class="progress-card">
+      <div class="progress-row">
+        <span id="progressLabel">Progress</span>
+        <strong id="progressStats">0 / 0</strong>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progressFill" class="progress-bar-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- TAB 1: LEARN -->
+    <section id="viewLearn" class="view active">
+      <div class="controls-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search topic, protocol, command..." />
+        <select id="moduleFilter" class="select-input"></select>
+      </div>
+
+      <div id="lessonListView">
+        <div id="modulesContainer" class="modules-list"></div>
+      </div>
+
+      <article id="lessonDetailView" class="lesson-detail hidden">
+        <button id="backToLessonsBtn" class="back-btn">← Back to Roadmap</button>
+        <div id="lessonDetailContent"></div>
+      </article>
+    </section>
+
+    <!-- TAB 2: PORTS & COMMANDS -->
+    <section id="viewCheats" class="view hidden">
+      <div class="controls-row">
+        <input type="search" id="cheatSearchInput" class="search-input" placeholder="Filter port (e.g. 445, DNS) or command..." />
+      </div>
+      <div class="cheat-subtabs">
+        <button class="subtab-btn active" data-sub="ports" id="subPorts">🔌 Network Ports</button>
+        <button class="subtab-btn" data-sub="commands" id="subCommands">⌨️ Admin & Diagnostic Commands</button>
+      </div>
+      <div id="portsContainer" class="cards-grid"></div>
+      <div id="commandsContainer" class="cards-grid hidden"></div>
+    </section>
+
+    <!-- TAB 3: PRACTICE -->
+    <section id="viewPractice" class="view hidden">
+      <div class="quiz-header-card">
+        <h2 id="quizTitle">Knowledge Check</h2>
+        <p id="quizDesc">Test your understanding of concepts, ports, and defensive mechanisms.</p>
+        <div class="quiz-controls">
+          <select id="quizModuleSelect" class="select-input"></select>
+          <button id="startQuizBtn" class="primary-btn">Start 20-Question Session</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

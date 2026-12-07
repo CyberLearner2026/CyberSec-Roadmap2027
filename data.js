@@ -1,0 +1,1392 @@
+const APP_DATA = {
+  "ui": {
+    "en": {
+      "appTitle": "CyberSec Roadmap 2027",
+      "appSubtitle": "Step-by-Step Practical Guide • EN / PL",
+      "langLabel": "EN → PL",
+      "langFlag": "🇬🇧",
+      "tabLearn": "📘 Roadmap",
+      "tabCheats": "⚡ Ports & Commands",
+      "tabPractice": "🎯 Practice (20 Q)",
+      "progressLabel": "Completed Lessons",
+      "searchPlaceholder": "Search topic, protocol, port, concept...",
+      "allModules": "All 16 Roadmap Modules",
+      "backBtn": "← Back to Roadmap",
+      "readyBadge": "Ready",
+      "soonBadge": "Part 2–4",
+      "doneBadge": "Done ✓",
+      "markDone": "Mark Lesson as Completed",
+      "markedDone": "Completed ✓ (Click to undo)",
+      "warningLabel": "Myth vs Reality / Security Risk",
+      "tipLabel": "Practitioner Takeaway",
+      "cheatSearchPlaceholder": "Filter port (e.g. 22, 445, DNS) or command...",
+      "subPorts": "🔌 Critical Ports & Protocols",
+      "subCommands": "⌨️ Diagnostic & Admin Commands",
+      "secNoteLabel": "Security & Hardening:",
+      "quizTitle": "Interactive Knowledge Check",
+      "quizDesc": "Practice key concepts, network ports, protocols, and defensive principles.",
+      "quizAll": "All Available Topics (Mixed 20 Questions)",
+      "startQuizBtn": "New 20-Question Session",
+      "scoreLabel": "Session Score"
+    },
+    "pl": {
+      "appTitle": "CyberSec Roadmap 2027",
+      "appSubtitle": "Praktyczna droga krok po kroku • EN / PL",
+      "langLabel": "PL → EN",
+      "langFlag": "🇵🇱",
+      "tabLearn": "📘 Mapa nauki",
+      "tabCheats": "⚡ Porty i komendy",
+      "tabPractice": "🎯 Ćwiczenia (20 pytań)",
+      "progressLabel": "Ukończone lekcje",
+      "searchPlaceholder": "Szukaj tematu, protokołu, portu, pojęcia...",
+      "allModules": "Wszystkie 16 modułów roadmapy",
+      "backBtn": "← Wróć do mapy nauki",
+      "readyBadge": "Gotowe",
+      "soonBadge": "Część 2–4",
+      "doneBadge": "Ukończono ✓",
+      "markDone": "Oznacz lekcję jako ukończoną",
+      "markedDone": "Ukończono ✓ (Kliknij, aby cofnąć)",
+      "warningLabel": "Mit vs Rzeczywistość / Ryzyko",
+      "tipLabel": "Wniosek praktyczny",
+      "cheatSearchPlaceholder": "Filtruj port (np. 22, 445, DNS) lub komendę...",
+      "subPorts": "🔌 Kluczowe porty i protokoły",
+      "subCommands": "⌨️ Komendy diagnostyczne i admina",
+      "secNoteLabel": "Bezpieczeństwo i hardening:",
+      "quizTitle": "Interaktywne ćwiczenia sprawdzające",
+      "quizDesc": "Przećwicz kluczowe pojęcia, porty sieciowe, protokoły i zasady obrony.",
+      "quizAll": "Wszystkie dostępne tematy (Miks 20 pytań)",
+      "startQuizBtn": "Nowa sesja 20 pytań",
+      "scoreLabel": "Wynik sesji"
+    }
+  },
+  "modules": [
+    {
+      "id": 1,
+      "en": "① Computer Science Fundamentals",
+      "pl": "① Fundamenty informatyki i architektury"
+    },
+    {
+      "id": 2,
+      "en": "② Networking Fundamentals",
+      "pl": "② Fundamenty sieci komputerowych"
+    },
+    {
+      "id": 3,
+      "en": "③ Linux & Windows Administration",
+      "pl": "③ Administracja Linux i Windows"
+    },
+    {
+      "id": 4,
+      "en": "④ Programming & Scripting",
+      "pl": "④ Programowanie i skryptowanie"
+    },
+    {
+      "id": 5,
+      "en": "⑤ Cybersecurity Fundamentals",
+      "pl": "⑤ Fundamenty cyberbezpieczeństwa"
+    },
+    {
+      "id": 6,
+      "en": "⑥ Ethical Hacking & Penetration Testing",
+      "pl": "⑥ Etyczny hacking i testy penetracyjne"
+    },
+    {
+      "id": 7,
+      "en": "⑦ Web & Application Security",
+      "pl": "⑦ Bezpieczeństwo aplikacji webowych"
+    },
+    {
+      "id": 8,
+      "en": "⑧ Network Security",
+      "pl": "⑧ Bezpieczeństwo sieci"
+    },
+    {
+      "id": 9,
+      "en": "⑨ Security Operations (SOC)",
+      "pl": "⑨ Operacje bezpieczeństwa (SOC)"
+    },
+    {
+      "id": 10,
+      "en": "⑩ Digital Forensics & Malware Analysis",
+      "pl": "⑩ Informatyka śledcza i analiza malware"
+    },
+    {
+      "id": 11,
+      "en": "⑪ Cloud & Infrastructure Security",
+      "pl": "⑪ Bezpieczeństwo chmury i infrastruktury"
+    },
+    {
+      "id": 12,
+      "en": "⑫ Cryptography & Data Protection",
+      "pl": "⑫ Kryptografia i ochrona danych"
+    },
+    {
+      "id": 13,
+      "en": "⑬ Advanced Security & AI",
+      "pl": "⑬ Zaawansowane bezpieczeństwo i AI"
+    },
+    {
+      "id": 14,
+      "en": "⑭ Essential Cybersecurity Tools",
+      "pl": "⑭ Kluczowe narzędzia cyberbezpieczeństwa"
+    },
+    {
+      "id": 15,
+      "en": "⑮ Certifications & Practice Platforms",
+      "pl": "⑮ Certyfikaty i platformy treningowe"
+    },
+    {
+      "id": 16,
+      "en": "⑯ Hands-On Projects & Career Paths",
+      "pl": "⑯ Projekty praktyczne i ścieżki kariery"
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "moduleId": 1,
+      "ready": true,
+      "en": {
+        "title": "How Computers Work: CPU, RAM, Storage, Stack & Heap",
+        "summary": "Instruction execution, virtual memory layout, and why memory management errors cause classic security flaws.",
+        "sections": [
+          {
+            "heading": "1. Execution Pipeline: Storage → RAM → CPU Registers",
+            "paragraphs": [
+              "Persistent storage (SSD/NVMe) holds programs and files when power is off, but access latency is orders of magnitude slower than RAM. When you launch an executable, the OS loader maps its code and data segments into virtual memory backed by RAM.",
+              "The CPU fetches machine instructions pointed to by the Instruction Pointer (RIP on x86-64), decodes them, and executes operations using ultra-fast internal registers and L1/L2/L3 caches."
+            ],
+            "bullets": [
+              "<strong>User Mode vs Kernel Mode (Ring 3 vs Ring 0):</strong> Applications run in unprivileged User Mode; hardware access, page tables, and scheduling require privileged Kernel Mode via system calls.",
+              "<strong>Virtual Address Space:</strong> Each process gets isolated virtual addresses translated to physical RAM by the MMU (Memory Management Unit), preventing one process from directly reading another's memory."
+            ]
+          },
+          {
+            "heading": "2. Process Memory Layout: .text, .data, Heap & Stack",
+            "paragraphs": [
+              "Inside a running process, memory is structured into distinct regions with specific read/write/execute permissions (W^X — Write XOR Execute):"
+            ],
+            "bullets": [
+              "<strong>.text (Code):</strong> Read + Execute (not writable) machine instructions.",
+              "<strong>Heap:</strong> Dynamically allocated memory (`malloc`, `new`) for objects whose lifetime outlives a single function call.",
+              "<strong>Stack:</strong> LIFO region storing function stack frames, local variables, saved frame pointers, and the <strong>return address</strong>."
+            ],
+            "code": "High Addresses\n[   Stack (grows down)  ] -> local vars, return addresses\n          |\n          v\n      (free space)\n          ^\n          |\n[   Heap  (grows up)    ] -> dynamic allocations\n[   .bss / .data        ] -> global/static variables\n[   .text (RX only)     ] -> compiled CPU instructions\nLow Addresses"
+          }
+        ],
+        "warning": "Mitigations like ASLR (address randomization), DEP/NX (non-executable stack/heap), and Stack Canaries raise the bar against memory corruption, but they do not fix root-cause bounds-checking bugs in unsafe code.",
+        "tip": "Whenever you analyze a low-level vulnerability in C/C++, identify which memory region is affected: stack buffer, heap object lifecycle (use-after-free), or integer arithmetic."
+      },
+      "pl": {
+        "title": "Jak działa komputer: CPU, RAM, pamięć masowa, stos i sterta",
+        "summary": "Wykonywanie instrukcji, układ pamięci wirtualnej procesu oraz przyczyny niskopoziomowych błędów pamięci.",
+        "sections": [
+          {
+            "heading": "1. Ścieżka wykonania: Dysk → RAM → Rejestry CPU",
+            "paragraphs": [
+              "Pamięć masowa (SSD/NVMe) przechowuje programy i dane trwale po wyłączeniu zasilania, ale jest wielokrotnie wolniejsza niż RAM. Gdy uruchamiasz program, loader systemu operacyjnego mapuje jego sekcje kodu i danych do wirtualnej przestrzeni adresowej w pamięci RAM.",
+              "Procesor (CPU) pobiera instrukcje maszynowe spod adresu we wskaźniku instrukcji (RIP w architekturze x86-64), dekoduje je i wykonuje na błyskawicznych rejestrach oraz pamięci podręcznej cache L1/L2/L3."
+            ],
+            "bullets": [
+              "<strong>Tryb użytkownika vs tryb jądra (Ring 3 vs Ring 0):</strong> zwykłe aplikacje działają w ograniczonym trybie użytkownika; dostęp do sprzętu i tablic stron wymaga uprzywilejowanego jądra przez wywołania systemowe (syscalls).",
+              "<strong>Wirtualna przestrzeń adresowa:</strong> każdy proces widzi własną izolowaną przestrzeń adresów tłumaczoną przez jednostkę MMU na fizyczny RAM."
+            ]
+          },
+          {
+            "heading": "2. Układ pamięci procesu: .text, .data, sterta i stos",
+            "paragraphs": [
+              "Pamięć uruchomionego procesu dzieli się na obszary o ściśle określonych uprawnieniach odczytu, zapisu i wykonywania (zasada W^X — Write XOR Execute):"
+            ],
+            "bullets": [
+              "<strong>.text (Kod):</strong> tylko do odczytu i wykonywania (RX) — bez prawa zapisu.",
+              "<strong>Sterta (Heap):</strong> dynamicznie przydzielana pamięć (`malloc`, `new`) na obiekty żyjące dłużej niż pojedyncze wywołanie funkcji.",
+              "<strong>Stos (Stack):</strong> obszar LIFO przechowujący ramki funkcji, zmienne lokalne oraz <strong>adres powrotu (return address)</strong>."
+            ],
+            "code": "Wysokie adresy\n[   Stos (rośnie w dół) ] -> zmienne lokalne, adresy powrotu\n          |\n          v\n    (wolna przestrzeń)\n          ^\n          |\n[   Sterta (rośnie w górę)] -> dynamiczne alokacje\n[   .bss / .data          ] -> zmienne globalne i statyczne\n[   .text (tylko RX)      ] -> skompilowane instrukcje CPU\nNiskie adresy"
+          }
+        ],
+        "warning": "Mechanizmy takie jak ASLR (losowanie adresów), DEP/NX (zakaz wykonywania kodu ze stosu/sterty) i kanarki stosu utrudniają ataki, ale nie usuwają źródłowego błędu braku kontroli granic zapisu w kodzie.",
+        "tip": "Analizując dowolną lukę niskopoziomową w C/C++, zawsze określ najpierw obszar pamięci: bufor na stosie, cykl życia obiektu na stercie (use-after-free) czy przepełnienie liczby całkowitej."
+      }
+    },
+    {
+      "id": 2,
+      "moduleId": 1,
+      "ready": true,
+      "en": {
+        "title": "Operating Systems, Processes, Threads & Filesystems",
+        "summary": "Scheduling, inter-process communication, Linux/Windows filesystem internals, and access permissions.",
+        "sections": [
+          {
+            "heading": "1. Processes, Threads & IPC",
+            "paragraphs": [
+              "A <strong>process</strong> is an isolated execution container with its own virtual address space, file descriptors, and security context (UID/GID in Linux, Security Token/SID in Windows). A <strong>thread</strong> is a unit of CPU scheduling inside a process that shares memory and open handles with sibling threads.",
+              "Because processes are isolated, they exchange data via <strong>IPC (Inter-Process Communication)</strong>: anonymous/named pipes, Unix domain sockets, shared memory, signals, and RPC."
+            ],
+            "bullets": [
+              "<strong>Race Conditions (TOCTOU):</strong> When two threads or processes access a shared resource concurrently without proper locking, security checks can be bypassed between check time and use time.",
+              "<strong>Daemons & Services:</strong> Background processes often run as `root` or `NT AUTHORITY\\SYSTEM`; overly permissive IPC endpoints or writable binary paths lead to local privilege escalation."
+            ]
+          },
+          {
+            "heading": "2. Filesystems & Permission Models (POSIX vs NTFS)",
+            "paragraphs": [
+              "Filesystems organize raw storage blocks into directories, files, and metadata (inodes in ext4/XFS, Master File Table records in NTFS)."
+            ],
+            "bullets": [
+              "<strong>Linux Permissions & Special Bits:</strong> Owner/Group/Others (`rwx`), plus `SUID` (executes with file owner's privileges), `SGID`, and `Sticky Bit` (used on `/tmp` so users can only delete their own files).",
+              "<strong>Windows NTFS ACLs:</strong> Granular Access Control Lists containing Access Control Entries (Allow/Deny) evaluated in canonical order (explicit Deny overrides Allow)."
+            ],
+            "code": "# Check Linux file permissions & SUID binaries\nls -la /etc/shadow\nfind / -perm -4000 -type f 2>/dev/null\n\n# Check Windows NTFS ACLs\nicacls C:\\ProgramData"
+          }
+        ],
+        "warning": "Setting permissions to `777` in Linux or granting `Everyone: Full Control` in Windows breaks user isolation and frequently enables local privilege escalation.",
+        "tip": "During triage, inspect parent-child process trees (`PPID` -> `PID`): a document reader or web server spawning an interactive shell is an immediate red flag."
+      },
+      "pl": {
+        "title": "Systemy operacyjne, procesy, wątki i systemy plików",
+        "summary": "Planowanie czasu CPU, komunikacja międzyprocesowa IPC, budowa systemów plików oraz modele uprawnień.",
+        "sections": [
+          {
+            "heading": "1. Procesy, wątki i komunikacja międzyprocesowa (IPC)",
+            "paragraphs": [
+              "<strong>Proces</strong> to odizolowane środowisko wykonania posiadające własną wirtualną przestrzeń adresową, deskryptory plików i kontekst bezpieczeństwa (UID/GID w Linuxie, Token/SID w Windowsie). <strong>Wątek</strong> to jednostka wykonania wewnątrz procesu, współdzieląca pamięć z innymi wątkami tego samego procesu.",
+              "Do wymiany danych między odizolowanymi procesami służą mechanizmy <strong>IPC</strong>: potoki (pipes / named pipes), gniazda lokalne (Unix sockets), pamięć współdzielona, sygnały oraz RPC."
+            ],
+            "bullets": [
+              "<strong>Wyścigi (Race Conditions / TOCTOU):</strong> gdy dwa wątki lub procesy operują na wspólnym zasobie bez synchronizacji, stan może zmienić się między momentem sprawdzenia uprawnień a momentem użycia zasobu.",
+              "<strong>Demony i usługi (Services):</strong> procesy w tle często działają jako `root` lub `SYSTEM` — zbyt szerokie uprawnienia na ich potokach IPC lub plikach wykonywalnych prowadzą do lokalnej eskalacji uprawnień."
+            ]
+          },
+          {
+            "heading": "2. Systemy plików i modele uprawnień (POSIX vs NTFS)",
+            "paragraphs": [
+              "Systemy plików odwzorowują bloki dyskowe na katalogi, pliki i metadane (struktury `inode` w ext4/XFS, rekordy MFT w NTFS)."
+            ],
+            "bullets": [
+              "<strong>Uprawnienia Linux i bity specjalne:</strong> Właściciel/Grupa/Inni (`rwx`) oraz `SUID` (uruchomienie z prawami właściciela pliku), `SGID` i `Sticky Bit` (np. na `/tmp`, aby użytkownik mógł usuwać tylko własne pliki).",
+              "<strong>Listy ACL w Windows NTFS:</strong> szczegółowe wpisy ACE (Zezwól / Odmów), gdzie jawna odmowa (Explicit Deny) ma pierwszeństwo przed zezwoleniem."
+            ],
+            "code": "# Sprawdzenie uprawnień w Linux i plików z bitem SUID\nls -la /etc/shadow\nfind / -perm -4000 -type f 2>/dev/null\n\n# Sprawdzenie list ACL w Windows\nicacls C:\\ProgramData"
+          }
+        ],
+        "warning": "Nadawanie uprawnień `777` w Linuxie lub pełnego dostępu dla grupy `Wszyscy (Everyone)` w Windowsie niszczy izolację użytkowników i często otwiera drogę do eskalacji uprawnień.",
+        "tip": "Podczas analizy zdarzeń zawsze sprawdzaj drzewo procesów (`PPID` -> `PID`): edytor dokumentów lub serwer WWW uruchamiający powłokę systemową to natychmiastowy sygnał alarmowy."
+      }
+    },
+    {
+      "id": 3,
+      "moduleId": 1,
+      "ready": true,
+      "en": {
+        "title": "Binary, Hexadecimal, Encoding & Virtualization Foundations",
+        "summary": "Base-2/Base-16 math for network masks and memory offsets, plus hypervisors vs containers.",
+        "sections": [
+          {
+            "heading": "1. Binary (Base-2) and Hexadecimal (Base-16)",
+            "paragraphs": [
+              "Computers store all state in bits (`0` or `1`). Eight bits form 1 <strong>byte</strong> (values `0` to `255` in decimal, or `0x00` to `0xFF` in hexadecimal). Each hex digit represents exactly 4 bits (a nibble), making hex ideal for reading memory addresses, MAC addresses, file magic bytes, and packet dumps."
+            ],
+            "bullets": [
+              "<strong>Bitwise Operations (`AND`, `OR`, `XOR`, bit shifts):</strong> Used constantly in IP subnetting (`IP AND Mask = Network ID`), file permission bitmasks, and cryptographic primitives.",
+              "<strong>File Magic Bytes:</strong> Programs identify true file types by header bytes rather than extensions — e.g., `4D 5A` (`MZ`) for Windows PE executables, `7F 45 4C 46` (`.ELF`) for Linux binaries, `25 50 44 46` (`%PDF`)."
+            ],
+            "code": "Decimal: 192       . 168       . 1         . 10\nBinary:  11000000  . 10101000  . 00000001  . 00001010\nHex:     0xC0      . 0xA8      . 0x01      . 0x0A"
+          },
+          {
+            "heading": "2. Virtualization (VMs) vs Containers (Docker)",
+            "paragraphs": [
+              "<strong>Virtual Machines</strong> run a full guest OS and separate kernel on top of a hypervisor (Type 1 bare-metal like KVM/ESXi/Hyper-V; Type 2 hosted like VirtualBox/VMware). <strong>Containers</strong> share the host OS kernel and isolate workloads via Linux <strong>namespaces</strong> (PID, net, mnt, user) and <strong>cgroups</strong> (CPU/RAM limits)."
+            ],
+            "bullets": [
+              "<strong>Lab Isolation Rule:</strong> Use VMs with snapshots and Host-Only / Internal networks when testing untrusted binaries or vulnerable targets."
+            ]
+          }
+        ],
+        "warning": "Never rely on file extensions alone (like `invoice.pdf.exe`) — always verify magic bytes (`file` command on Linux) and content types.",
+        "tip": "Memorize powers of 2 up to 2^16 (65536 — total TCP/UDP ports) and 2^8 (256 — values in one IPv4 octet)."
+      },
+      "pl": {
+        "title": "System binarny, szesnastkowy (Hex), bajty magiczne i wirtualizacja",
+        "summary": "Przeliczanie systemów liczbowych dla masek sieciowych i adresów pamięci oraz izolacja VM kontra kontenery.",
+        "sections": [
+          {
+            "heading": "1. System binarny (Base-2) i szesnastkowy (Base-16 / Hex)",
+            "paragraphs": [
+              "Komputer zapisuje wszystko w bitach (`0` lub `1`). Osiem bitów tworzy 1 <strong>bajt</strong> (wartości od `0` do `255` dziesiętnie, czyli `0x00` do `0xFF` szesnastkowo). Jedna cyfra hex odpowiada dokładnie 4 bitom, dlatego format szesnastkowy jest standardem w adresach pamięci, adresach MAC, zrzutach pakietów i nagłówkach plików."
+            ],
+            "bullets": [
+              "<strong>Operacje bitowe (`AND`, `OR`, `XOR`, przesunięcia):</strong> podstawa obliczania podsieci IP (`IP AND Maska = Adres sieci`), masek uprawnień oraz algorytmów kryptograficznych.",
+              "<strong>Bajty magiczne (Magic Bytes):</strong> prawdziwy typ pliku rozpoznaje się po pierwszych bajtach nagłówka, a nie po rozszerzeniu — np. `4D 5A` (`MZ`) dla plików Windows EXE/DLL, `7F 45 4C 46` (`.ELF`) dla binarek Linux, `25 50 44 46` (`%PDF`)."
+            ],
+            "code": "Dziesiętnie: 192       . 168       . 1         . 10\nBinarnie:    11000000  . 10101000  . 00000001  . 00001010\nHex:         0xC0      . 0xA8      . 0x01      . 0x0A"
+          },
+          {
+            "heading": "2. Wirtualizacja (VM) kontra kontenery (Docker)",
+            "paragraphs": [
+              "<strong>Maszyna wirtualna (VM)</strong> uruchamia pełny system gościa z własnym jądrem na hipernadzorcy (Typ 1 bare-metal jak KVM/ESXi/Hyper-V; Typ 2 jak VirtualBox/VMware). <strong>Kontener</strong> współdzieli jądro hosta i izoluje procesy mechanizmami <strong>namespaces</strong> oraz <strong>cgroups</strong>."
+            ],
+            "bullets": [
+              "<strong>Zasada izolacji labu:</strong> do testowania nieznanych plików i podatnych maszyn używaj VM ze snapshotami w wydzielonej sieci wewnętrznej (Host-Only / Internal)."
+            ]
+          }
+        ],
+        "warning": "Nigdy nie ufaj samemu rozszerzeniu nazwy pliku (np. `faktura.pdf.exe`) — zawsze weryfikuj prawdziwy nagłówek pliku (polecenie `file` w Linuxie).",
+        "tip": "Zapamiętaj potęgi dwójki do 2^16 (65536 — maksymalna liczba portów TCP/UDP) oraz 2^8 (256 — liczba kombinacji w jednym oktecie adresu IPv4)."
+      }
+    },
+    {
+      "id": 4,
+      "moduleId": 2,
+      "ready": true,
+      "en": {
+        "title": "OSI & TCP/IP Models, Encapsulation, IP Subnetting & ARP",
+        "summary": "How frames, packets, and segments traverse local and routed networks, plus CIDR subnet math.",
+        "sections": [
+          {
+            "heading": "1. Layered Networking & Encapsulation",
+            "paragraphs": [
+              "Network stacks separate responsibilities so applications do not care whether bits travel over fiber, copper, or Wi-Fi. As data moves down the stack, each layer wraps it with a header (<strong>encapsulation</strong>): Application Data → TCP/UDP Segment (Ports) → IP Packet (Logical IPs) → Ethernet Frame (MAC Addresses)."
+            ],
+            "bullets": [
+              "<strong>Layer 2 (Data Link — Ethernet, Wi-Fi, MAC, ARP):</strong> Delivers frames inside a single local broadcast domain (LAN).",
+              "<strong>Layer 3 (Network — IPv4/IPv6, ICMP, Routing):</strong> Routes packets across different networks toward the destination IP.",
+              "<strong>Layer 4 (Transport — TCP, UDP):</strong> Multiplexes applications via ports (1–65535) and manages reliability."
+            ]
+          },
+          {
+            "heading": "2. CIDR Subnetting, Private Ranges (RFC 1918) & ARP",
+            "paragraphs": [
+              "An IPv4 address is 32 bits. A CIDR prefix like `/24` (`255.255.255.0`) reserves the first 24 bits for the network ID and leaves 8 bits for hosts (`2^8 - 2 = 254` usable hosts, excluding network address `.0` and broadcast `.255`).",
+              "Before sending an Ethernet frame to a local IP (or the Default Gateway), a host broadcasts an <strong>ARP Request</strong> to resolve the target IP to a 48-bit physical <strong>MAC address</strong>."
+            ],
+            "code": "RFC 1918 Private IPv4 Ranges:\n- 10.0.0.0/8      (10.0.0.0   - 10.255.255.255)\n- 172.16.0.0/12   (172.16.0.0 - 172.31.255.255)\n- 192.168.0.0/16  (192.168.0.0 - 192.168.255.255)"
+          }
+        ],
+        "warning": "ARP is stateless and unauthenticated — an attacker on the same LAN/Wi-Fi can send forged ARP replies (ARP Spoofing) to intercept traffic unless Dynamic ARP Inspection (DAI) and encrypted protocols (TLS/SSH) are used.",
+        "tip": "Check `ip addr`, `ip route`, and `ip neigh` (Linux) or `ipconfig /all`, `route print`, and `arp -a` (Windows) to see your live L2/L3 state."
+      },
+      "pl": {
+        "title": "Modele OSI i TCP/IP, enkapsulacja, podsieci CIDR oraz ARP",
+        "summary": "Jak ramki, pakiety i segmenty wędrują przez sieci lokalne i routowane oraz jak liczyć maski CIDR.",
+        "sections": [
+          {
+            "heading": "1. Warstwy sieciowe i enkapsulacja danych",
+            "paragraphs": [
+              "Stos sieciowy dzieli zadania na niezależne warstwy, dzięki czemu aplikacja nie musi wiedzieć, czy dane płyną światłowodem, skrętką czy przez Wi-Fi. Schodząc w dół stosu, każda warstwa dokłada swój nagłówek (<strong>enkapsulacja</strong>): Dane aplikacji → Segment TCP/UDP (porty) → Pakiet IP (adresy IP) → Ramka Ethernet (adresy MAC)."
+            ],
+            "bullets": [
+              "<strong>Warstwa 2 (Łącza danych — Ethernet, Wi-Fi, MAC, ARP):</strong> dostarcza ramki w obrębie jednej sieci lokalnej (domeny rozgłoszeniowej LAN).",
+              "<strong>Warstwa 3 (Sieciowa — IPv4/IPv6, ICMP, routing):</strong> wyznacza trasę pakietów między różnymi sieciami.",
+              "<strong>Warstwa 4 (Transportowa — TCP, UDP):</strong> kieruje ruch do konkretnych aplikacji przez porty (1–65535) i zarządza niezawodnością."
+            ]
+          },
+          {
+            "heading": "2. Podsieci CIDR, adresy prywatne (RFC 1918) i protokół ARP",
+            "paragraphs": [
+              "Adres IPv4 ma 32 bity. Prefiks CIDR `/24` (`255.255.255.0`) oznacza 24 bity części sieciowej i 8 bitów na hosty (`2^8 - 2 = 254` użyteczne adresy, po odjęciu adresu sieci `.0` i rozgłoszeniowego `.255`).",
+              "Przed wysłaniem ramki do hosta w tej samej podsieci (lub do bramy domyślnej) system wysyła zapytanie rozgłoszeniowe <strong>ARP</strong>, aby poznać fizyczny 48-bitowy adres <strong>MAC</strong> odbiorcy."
+            ],
+            "code": "Prywatne zakresy adresów IPv4 (RFC 1918):\n- 10.0.0.0/8      (10.0.0.0   - 10.255.255.255)\n- 172.16.0.0/12   (172.16.0.0 - 172.31.255.255)\n- 192.168.0.0/16  (192.168.0.0 - 192.168.255.255)"
+          }
+        ],
+        "warning": "Protokół ARP nie ma uwierzytelniania — napastnik w tej samej sieci LAN/Wi-Fi może rozsyłać fałszywe odpowiedzi ARP (ARP Spoofing), dlatego kluczowe są szyfrowanie ruchu (TLS/SSH) oraz Dynamic ARP Inspection (DAI) na przełącznikach.",
+        "tip": "Uruchom `ip addr`, `ip route` i `ip neigh` (Linux) lub `ipconfig /all`, `route print` i `arp -a` (Windows), aby zobaczyć na żywo swoje warstwy L2 i L3."
+      }
+    },
+    {
+      "id": 5,
+      "moduleId": 2,
+      "ready": true,
+      "en": {
+        "title": "TCP vs UDP, 3-Way Handshake, DNS, HTTP/HTTPS & Packet Analysis",
+        "summary": "Transport reliability, TCP flags, DNS record types, HTTPS headers/cookies, and Wireshark/tcpdump triage.",
+        "sections": [
+          {
+            "heading": "1. TCP 3-Way Handshake vs Connectionless UDP",
+            "paragraphs": [
+              "<strong>TCP</strong> guarantees ordered, reliable delivery via sequence numbers, acknowledgments, and retransmissions. Every TCP session opens with a <strong>3-Way Handshake</strong>: `SYN` (client) → `SYN-ACK` (server) → `ACK` (client), and closes via `FIN` or abrupt `RST`.",
+              "<strong>UDP</strong> sends lightweight datagrams without handshakes or retransmission overhead — ideal for latency-sensitive protocols like DNS, DHCP, VoIP, and WireGuard."
+            ]
+          },
+          {
+            "heading": "2. DNS, HTTP/HTTPS & Packet Capture (PCAP)",
+            "paragraphs": [
+              "<strong>DNS (port 53)</strong> translates domain names into IPs (`A`/`AAAA`), mail servers (`MX`), aliases (`CNAME`), and security policies (`TXT` for SPF/DKIM/DMARC). Plaintext DNS leaks browsing metadata unless protected with <strong>DoH</strong> or <strong>DoT</strong>.",
+              "<strong>HTTPS</strong> wraps HTTP requests/responses inside TLS encryption. Session cookies must enforce `HttpOnly` (blocks JS access), `Secure` (HTTPS only), and `SameSite` (mitigates CSRF)."
+            ],
+            "code": "# Capture traffic on Linux interface eth0\nsudo tcpdump -i eth0 -nn -s 0 -w capture.pcap\n\n# Useful Wireshark Display Filters\ndns || http.request || tcp.flags.syn == 1"
+          }
+        ],
+        "warning": "Services bound to `0.0.0.0` accept connections on all network interfaces. Databases and internal admin panels should bind to `127.0.0.1` or private management VLANs.",
+        "tip": "In Wireshark, right-click any packet and choose `Follow → TCP Stream` to reconstruct the entire application conversation cleanly."
+      },
+      "pl": {
+        "title": "TCP vs UDP, 3-Way Handshake, DNS, HTTP/HTTPS i analiza pakietów",
+        "summary": "Niezawodność TCP, flagi połączeń, rekordy DNS, nagłówki/ciasteczka HTTPS oraz analiza w Wiresharku i tcpdump.",
+        "sections": [
+          {
+            "heading": "1. TCP 3-Way Handshake kontra bezpołączeniowy UDP",
+            "paragraphs": [
+              "<strong>TCP</strong> gwarantuje niezawodne i uporządkowane dostarczanie danych dzięki numerom sekwencyjnym, potwierdzeniom i retransmisji. Każda sesja TCP zaczyna się od <strong>3-Way Handshake</strong>: `SYN` (klient) → `SYN-ACK` (serwer) → `ACK` (klient), a kończy flagą `FIN` lub natychmiastowym zerwaniem `RST`.",
+              "<strong>UDP</strong> wysyła lekkie datagramy bez uzgadniania połączenia i bez potwierdzeń — idealne tam, gdzie liczy się niskie opóźnienie (DNS, DHCP, VoIP, WireGuard)."
+            ]
+          },
+          {
+            "heading": "2. DNS, HTTP/HTTPS i analiza ruchu (PCAP)",
+            "paragraphs": [
+              "<strong>DNS (port 53)</strong> tłumaczy nazwy domen na adresy IP (`A`/`AAAA`), wskazuje serwery poczty (`MX`), aliasy (`CNAME`) oraz polityki bezpieczeństwa (`TXT` dla SPF/DKIM/DMARC). Klasyczny DNS leci otwartym tekstem, dlatego warto stosować <strong>DoH</strong> lub <strong>DoT</strong>.",
+              "<strong>HTTPS</strong> zamyka ruch HTTP w szyfrowanym tunelu TLS. Ciasteczka sesyjne powinny mieć flagi `HttpOnly` (blokada odczytu z JS), `Secure` (tylko po HTTPS) i `SameSite` (ochrona przed CSRF)."
+            ],
+            "code": "# Przechwytywanie pakietów na interfejsie eth0 w Linux\nsudo tcpdump -i eth0 -nn -s 0 -w ruch.pcap\n\n# Przydatne filtry wyświetlania w Wiresharku\ndns || http.request || tcp.flags.syn == 1"
+          }
+        ],
+        "warning": "Usługa nasłuchująca na adresie `0.0.0.0` przyjmuje ruch ze wszystkich interfejsów sieciowych. Bazy danych i panele wewnętrzne powinny nasłuchiwać na `127.0.0.1` lub wydzielonej sieci zarządzającej.",
+        "tip": "W Wiresharku kliknij prawym przyciskiem dowolny pakiet i wybierz `Follow → TCP Stream`, aby zobaczyć całą rozmowę aplikacji w jednym czytelnym oknie."
+      }
+    },
+    {
+      "id": 6,
+      "moduleId": 3,
+      "ready": false,
+      "en": {
+        "title": "Linux & Windows Internals, Permissions, Bash, PowerShell & Active Directory",
+        "summary": "Planned in Part 2: System administration, logs, GPO, Kerberos/NTLM, and hardening.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Administracja Linux i Windows, uprawnienia, Bash, PowerShell i Active Directory",
+        "summary": "Zaplanowane w Części 2: Administracja systemami, logi, GPO, Kerberos/NTLM i hardening.",
+        "sections": []
+      }
+    },
+    {
+      "id": 7,
+      "moduleId": 4,
+      "ready": false,
+      "en": {
+        "title": "Python, Bash, PowerShell, SQL, Git & Secure Coding Foundations",
+        "summary": "Planned in Part 2: Automation scripting, regex, input validation, and avoiding injection flaws.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Python, Bash, PowerShell, SQL, Git i fundamenty bezpiecznego kodowania",
+        "summary": "Zaplanowane w Części 2: Automatyzacja, wyrażenia regularne, walidacja danych i bezpieczny kod.",
+        "sections": []
+      }
+    },
+    {
+      "id": 8,
+      "moduleId": 5,
+      "ready": false,
+      "en": {
+        "title": "CIA Triad, AuthN/AuthZ, Threat Modeling, Risk & Zero Trust",
+        "summary": "Planned in Part 2: Core security architecture, STRIDE, MFA, and vulnerability management.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Triada CIA, AuthN/AuthZ, modelowanie zagrożeń, ryzyko i Zero Trust",
+        "summary": "Zaplanowane w Części 2: Fundamenty architektury bezpieczeństwa, STRIDE, MFA i zarządzanie podatnościami.",
+        "sections": []
+      }
+    },
+    {
+      "id": 9,
+      "moduleId": 6,
+      "ready": false,
+      "en": {
+        "title": "Ethical Hacking Methodology, Legal RoE, OSINT & Enumeration",
+        "summary": "Planned in Part 3: Scope/authorization, recon, service enumeration, and reporting.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Metodyka etycznego hackingu, prawo/RoE, OSINT i enumeracja",
+        "summary": "Zaplanowane w Części 3: Zakres upoważnienia, rekonesans, enumeracja usług i raportowanie.",
+        "sections": []
+      }
+    },
+    {
+      "id": 10,
+      "moduleId": 7,
+      "ready": false,
+      "en": {
+        "title": "Web & API Security: OWASP Top 10, SQLi, XSS, CSRF, IDOR & JWT",
+        "summary": "Planned in Part 3: How web vulnerabilities work and how to fix them at the root.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Bezpieczeństwo Web i API: OWASP Top 10, SQLi, XSS, CSRF, IDOR i JWT",
+        "summary": "Zaplanowane w Części 3: Mechanika luk webowych oraz skuteczna naprawa u źródła.",
+        "sections": []
+      }
+    },
+    {
+      "id": 11,
+      "moduleId": 8,
+      "ready": false,
+      "en": {
+        "title": "Network Security: Segmentation, Firewalls, IDS/IPS, VPN & Wireless",
+        "summary": "Planned in Part 3: Defense in Depth, DMZ design, WPA3, WireGuard, and DNS security.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Bezpieczeństwo sieci: segmentacja, firewalle, IDS/IPS, VPN i Wi-Fi",
+        "summary": "Zaplanowane w Części 3: Obrona warstwowa, DMZ, WPA3, WireGuard i bezpieczeństwo DNS.",
+        "sections": []
+      }
+    },
+    {
+      "id": 12,
+      "moduleId": 9,
+      "ready": false,
+      "en": {
+        "title": "Security Operations (SOC): SIEM, Log Correlation, EDR/XDR & Incident Response",
+        "summary": "Planned in Part 4: Alert triage, MITRE ATT&CK concepts, containment, and recovery.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Operacje bezpieczeństwa (SOC): SIEM, korelacja logów, EDR/XDR i Incident Response",
+        "summary": "Zaplanowane w Części 4: Triage alertów, koncepcje MITRE ATT&CK, izolacja i odtwarzanie.",
+        "sections": []
+      }
+    },
+    {
+      "id": 13,
+      "moduleId": 10,
+      "ready": false,
+      "en": {
+        "title": "Digital Forensics (DFIR) & Malware Analysis Foundations",
+        "summary": "Planned in Part 4: Order of volatility, RAM/disk evidence, and safe static analysis.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Informatyka śledcza (DFIR) i podstawy analizy malware",
+        "summary": "Zaplanowane w Części 4: Kolejność ulotności danych, RAM/dysk i bezpieczna analiza statyczna.",
+        "sections": []
+      }
+    },
+    {
+      "id": 14,
+      "moduleId": 11,
+      "ready": false,
+      "en": {
+        "title": "Cloud, Containers & DevSecOps Security (AWS/Azure/GCP, IAM, Kubernetes)",
+        "summary": "Planned in Part 4: Shared responsibility, least-privilege IAM, and CI/CD hardening.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Bezpieczeństwo chmury, kontenerów i DevSecOps (AWS/Azure/GCP, IAM, Kubernetes)",
+        "summary": "Zaplanowane w Części 4: Współdzielona odpowiedzialność, IAM i bezpieczeństwo CI/CD.",
+        "sections": []
+      }
+    },
+    {
+      "id": 15,
+      "moduleId": 12,
+      "ready": false,
+      "en": {
+        "title": "Cryptography, PKI, TLS Certificates & Key Management",
+        "summary": "Planned in Part 4: AES, RSA/ECC, SHA-256, Argon2id, X.509 chains, and secret storage.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Kryptografia, PKI, certyfikaty TLS i zarządzanie kluczami",
+        "summary": "Zaplanowane w Części 4: AES, RSA/ECC, SHA-256, Argon2id, łańcuch X.509 i sekrety.",
+        "sections": []
+      }
+    },
+    {
+      "id": 16,
+      "moduleId": 16,
+      "ready": false,
+      "en": {
+        "title": "Advanced Security, Essential Tools, Certifications, Labs & Career Plan",
+        "summary": "Planned in Part 4: Red/Blue/Purple teams, AI/Supply Chain risks, lab projects, and career roadmap.",
+        "sections": []
+      },
+      "pl": {
+        "title": "Zaawansowane tematy, narzędzia, certyfikaty, projekty lab i ścieżki kariery",
+        "summary": "Zaplanowane w Części 4: Red/Blue/Purple Team, bezpieczeństwo AI, projekty w labie i plan kariery.",
+        "sections": []
+      }
+    }
+  ],
+  "ports": [
+    {
+      "port": "20 / 21",
+      "proto": "TCP",
+      "service": "FTP (File Transfer Protocol)",
+      "en": {
+        "desc": "Legacy file transfer protocol transmitting credentials and data in plaintext.",
+        "sec": "Replace with SFTP (over SSH, port 22) or FTPS; disable anonymous login."
+      },
+      "pl": {
+        "desc": "Przestarzały protokół przesyłania plików wysyłający hasła i dane otwartym tekstem.",
+        "sec": "Zastąp przez SFTP (po SSH, port 22) lub FTPS; wyłącz logowanie anonimowe."
+      }
+    },
+    {
+      "port": "22",
+      "proto": "TCP",
+      "service": "SSH / SFTP / SCP",
+      "en": {
+        "desc": "Encrypted remote administration shell and secure file transfer.",
+        "sec": "Use Ed25519 SSH keys, disable root login (`PermitRootLogin no`), disable password auth, restrict source IPs."
+      },
+      "pl": {
+        "desc": "Szyfrowana zdalna powłoka administracyjna oraz bezpieczny transfer plików.",
+        "sec": "Używaj kluczy Ed25519, wyłącz logowanie roota (`PermitRootLogin no`) i hasła, ogranicz źródłowe IP."
+      }
+    },
+    {
+      "port": "23",
+      "proto": "TCP",
+      "service": "Telnet",
+      "en": {
+        "desc": "Unencrypted remote terminal — every keystroke and password is visible on the network.",
+        "sec": "Disable completely everywhere and migrate to SSH."
+      },
+      "pl": {
+        "desc": "Nieszyfrowany zdalny terminal — każdy znak i hasło widać w sieci otwartym tekstem.",
+        "sec": "Wyłącz całkowicie wszędzie i zastąp protokołem SSH."
+      }
+    },
+    {
+      "port": "25 / 465 / 587",
+      "proto": "TCP",
+      "service": "SMTP (Email Routing & Submission)",
+      "en": {
+        "desc": "25 relays mail between servers; 587/465 handle authenticated client mail submission.",
+        "sec": "Enforce STARTTLS/TLS, SPF, DKIM, and DMARC (`p=reject`) to prevent domain spoofing."
+      },
+      "pl": {
+        "desc": "25 służy do przekazywania poczty między serwerami; 587/465 do uwierzytelnionej wysyłki przez klientów.",
+        "sec": "Wymuszaj TLS oraz konfiguruj SPF, DKIM i DMARC (`p=reject`), aby chronić domenę przed podszywaniem."
+      }
+    },
+    {
+      "port": "53",
+      "proto": "UDP / TCP",
+      "service": "DNS (Domain Name System)",
+      "en": {
+        "desc": "Resolves domain names to IP addresses (UDP for standard queries; TCP for zone transfers & large responses).",
+        "sec": "Block unauthorized zone transfers (AXFR), enable DNSSEC, use DoH/DoT, and monitor DNS logs for C2/tunneling."
+      },
+      "pl": {
+        "desc": "Tłumaczy nazwy domen na adresy IP (UDP dla zwykłych zapytań; TCP dla transferów stref i dużych odpowiedzi).",
+        "sec": "Blokuj nieautoryzowane transfery stref (AXFR), wdrażaj DNSSEC, używaj DoH/DoT i monitoruj logi DNS."
+      }
+    },
+    {
+      "port": "67 / 68",
+      "proto": "UDP",
+      "service": "DHCP (Dynamic Host Configuration Protocol)",
+      "en": {
+        "desc": "Automatically assigns IP addresses, subnet masks, default gateways, and DNS servers (DORA process).",
+        "sec": "Enable DHCP Snooping on managed switches to block rogue DHCP servers."
+      },
+      "pl": {
+        "desc": "Automatycznie przydziela adresy IP, maski, bramy domyślne i serwery DNS (proces DORA).",
+        "sec": "Włącz DHCP Snooping na przełącznikach zarządzalnych, aby zablokować fałszywe serwery DHCP."
+      }
+    },
+    {
+      "port": "80 / 443",
+      "proto": "TCP (443 also UDP/QUIC)",
+      "service": "HTTP / HTTPS",
+      "en": {
+        "desc": "Web traffic (80 plaintext, 443 encrypted via TLS / HTTP/2 / HTTP/3 QUIC).",
+        "sec": "Redirect 80 → 443, enforce HSTS, TLS 1.2/1.3, CSP, and secure cookie flags."
+      },
+      "pl": {
+        "desc": "Ruch WWW (80 otwarty tekst, 443 szyfrowany przez TLS / HTTP/2 / HTTP/3 QUIC).",
+        "sec": "Przekieruj 80 → 443, wymuszaj HSTS, TLS 1.2/1.3, CSP oraz bezpieczne flagi ciasteczek."
+      }
+    },
+    {
+      "port": "88",
+      "proto": "TCP / UDP",
+      "service": "Kerberos",
+      "en": {
+        "desc": "Ticket-based authentication protocol used in Active Directory domains (TGT / TGS).",
+        "sec": "Use strong/gMSA service account passwords, keep clocks synchronized (NTP), and restrict delegation."
+      },
+      "pl": {
+        "desc": "Protokół uwierzytelniania oparty na biletach (TGT / TGS) w domenach Active Directory.",
+        "sec": "Stosuj silne hasła lub gMSA dla kont usługowych, pilnuj synchronizacji czasu NTP i ograniczaj delegacje."
+      }
+    },
+    {
+      "port": "135 / 139 / 445",
+      "proto": "TCP",
+      "service": "RPC / NetBIOS / SMB",
+      "en": {
+        "desc": "Windows file sharing, printer sharing, and remote procedure calls.",
+        "sec": "Never expose SMB (445) to the internet; disable SMBv1, enforce SMB Signing, and audit share ACLs."
+      },
+      "pl": {
+        "desc": "Udostępnianie plików, drukarek i wywołania RPC w środowiskach Windows/Samba.",
+        "sec": "Nigdy nie wystawiaj SMB (445) do internetu; wyłącz SMBv1, wymuś SMB Signing i audytuj uprawnienia udziałów."
+      }
+    },
+    {
+      "port": "161 / 162",
+      "proto": "UDP",
+      "service": "SNMP (Simple Network Management Protocol)",
+      "en": {
+        "desc": "Monitors and manages routers, switches, and servers (161 polling, 162 traps).",
+        "sec": "Avoid SNMPv1/v2c plaintext community strings ('public'/'private'); use SNMPv3 with authPriv."
+      },
+      "pl": {
+        "desc": "Monitorowanie i zarządzanie urządzeniami sieciowymi (161 odpytywanie, 162 pułapki/trapy).",
+        "sec": "Unikaj SNMPv1/v2c z domyślnymi nazwami ('public'/'private'); używaj SNMPv3 z szyfrowaniem (authPriv)."
+      }
+    },
+    {
+      "port": "389 / 636",
+      "proto": "TCP",
+      "service": "LDAP / LDAPS",
+      "en": {
+        "desc": "Directory service queries and authentication (389 plaintext/StartTLS, 636 encrypted over TLS).",
+        "sec": "Enforce LDAPS (636) and LDAP Signing / Channel Binding; disable anonymous binds."
+      },
+      "pl": {
+        "desc": "Zapytania i uwierzytelnianie w usługach katalogowych (389 otwarty tekst/StartTLS, 636 po TLS).",
+        "sec": "Wymuszaj LDAPS (636) oraz podpisywanie LDAP; wyłącz anonimowe połączenia bind."
+      }
+    },
+    {
+      "port": "3389",
+      "proto": "TCP / UDP",
+      "service": "RDP (Remote Desktop Protocol)",
+      "en": {
+        "desc": "Graphical remote desktop access for Windows systems.",
+        "sec": "Never expose 3389 directly to the internet; place behind VPN/RD Gateway with NLA and MFA."
+      },
+      "pl": {
+        "desc": "Graficzny zdalny pulpit dla systemów Windows.",
+        "sec": "Nigdy nie wystawiaj portu 3389 bezpośrednio na internet; schowaj go za VPN/bramą z NLA i MFA."
+      }
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "ss -tulnp  (Linux)  |  netstat -ano  (Windows)",
+      "cat": "Network & Sockets",
+      "en": {
+        "desc": "Lists all listening TCP/UDP ports, bound IP addresses, and owning process PIDs.",
+        "sec": "Spot unexpected backdoor listeners or services accidentally bound to 0.0.0.0 instead of 127.0.0.1."
+      },
+      "pl": {
+        "desc": "Wyświetla wszystkie nasłuchujące porty TCP/UDP, adresy IP oraz numery PID procesów.",
+        "sec": "Pozwala wykryć nieoczekiwane usługi lub procesy nasłuchujące na 0.0.0.0 zamiast 127.0.0.1."
+      }
+    },
+    {
+      "cmd": "tcpdump -i eth0 -nn -s 0 -w trace.pcap",
+      "cat": "Packet Capture",
+      "en": {
+        "desc": "Captures full packets without DNS resolution (-nn) to a PCAP file for Wireshark analysis.",
+        "sec": "Essential for verifying cleartext protocols, DNS anomalies, and C2 network beacons."
+      },
+      "pl": {
+        "desc": "Zapisuje pełne pakiety bez rozwiązywania nazw DNS (-nn) do pliku PCAP dla Wiresharka.",
+        "sec": "Niezbędne do wykrywania nieszyfrowanych poświadczeń, anomalii DNS i podejrzanych połączeń."
+      }
+    },
+    {
+      "cmd": "dig +short example.com A && dig +short example.com TXT",
+      "cat": "DNS Diagnostics",
+      "en": {
+        "desc": "Queries DNS records directly to inspect IP mappings, SPF, and DMARC policies.",
+        "sec": "Verify domain email protection records and detect unexpected DNS changes."
+      },
+      "pl": {
+        "desc": "Odpytuje rekordy DNS, pokazując mapowania IP oraz polityki SPF i DMARC.",
+        "sec": "Pozwala szybko sprawdzić zabezpieczenia poczty domeny i wykryć nieautoryzowane zmiany DNS."
+      }
+    },
+    {
+      "cmd": "ps auxf  (Linux)  |  Get-Process / wmic process list",
+      "cat": "Process Triage",
+      "en": {
+        "desc": "Displays running processes, owners, CPU/RAM usage, and parent-child tree hierarchy.",
+        "sec": "Identify suspicious child processes spawned by Office apps, browsers, or web servers."
+      },
+      "pl": {
+        "desc": "Pokazuje uruchomione procesy, właścicieli, zużycie zasobów oraz hierarchię rodzic–dziecko.",
+        "sec": "Ułatwia wykrycie podejrzanych procesów uruchomionych przez przeglądarkę, pakiet biurowy lub serwer WWW."
+      }
+    },
+    {
+      "cmd": "id && sudo -l  (Linux)  |  whoami /priv  (Windows)",
+      "cat": "Identity & Privileges",
+      "en": {
+        "desc": "Shows current user identity, group memberships, and allowed sudo rules or Windows token privileges.",
+        "sec": "Audit least-privilege compliance and check for overly permissive sudo/token privileges."
+      },
+      "pl": {
+        "desc": "Wyświetla bieżącą tożsamość, grupy oraz dozwolone reguły sudo lub przywileje tokenu Windows.",
+        "sec": "Podstawa audytu zasady najmniejszych uprawnień i wykrywania zbyt szerokich praw."
+      }
+    },
+    {
+      "cmd": "sha256sum file.iso  (Linux)  |  Get-FileHash file.iso -Algorithm SHA256",
+      "cat": "Integrity Verification",
+      "en": {
+        "desc": "Computes a cryptographic SHA-256 digest to verify file integrity.",
+        "sec": "Confirm downloaded installers/ISOs were not tampered with and generate file IOCs."
+      },
+      "pl": {
+        "desc": "Oblicza kryptograficzny skrót SHA-256 w celu weryfikacji integralności pliku.",
+        "sec": "Potwierdza, że pobrany obraz ISO/instalator nie został podmieniony, oraz służy do tworzenia IOC."
+      }
+    },
+    {
+      "cmd": "openssl s_client -connect example.com:443 -servername example.com",
+      "cat": "TLS & Certificates",
+      "en": {
+        "desc": "Inspects the live TLS handshake, certificate chain, cipher suite, and expiration dates.",
+        "sec": "Verify TLS 1.2/1.3 enforcement and valid certificate chains without relying solely on browser UI."
+      },
+      "pl": {
+        "desc": "Pokazuje na żywo negocjację TLS, łańcuch certyfikatów, szyfr i daty ważności.",
+        "sec": "Pozwala zweryfikować wymuszenie TLS 1.2/1.3 oraz poprawność łańcucha certyfikatów."
+      }
+    },
+    {
+      "cmd": "journalctl -u ssh --since \"1 hour ago\"  |  grep \"Failed password\" /var/log/auth.log",
+      "cat": "Log Analysis",
+      "en": {
+        "desc": "Filters authentication and service logs to investigate failed logins and brute-force attempts.",
+        "sec": "Core Blue Team triage step for detecting credential stuffing or unauthorized access."
+      },
+      "pl": {
+        "desc": "Filtruje logi uwierzytelniania i usług pod kątem nieudanych logowań i prób brute-force.",
+        "sec": "Podstawowy krok analizy Blue Team przy wykrywaniu prób przejęcia kont."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "moduleId": 1,
+      "en": {
+        "q": "Which process memory region stores function return addresses and local variables?",
+        "opts": [
+          "The Stack",
+          "The .text code segment",
+          "The Heap",
+          "The Master File Table"
+        ],
+        "ans": 0,
+        "exp": "The Stack stores LIFO stack frames containing local variables, saved pointers, and the return address."
+      },
+      "pl": {
+        "q": "Który obszar pamięci procesu przechowuje adresy powrotu z funkcji oraz zmienne lokalne?",
+        "opts": [
+          "Stos (Stack)",
+          "Sekcja kodu .text",
+          "Sterta (Heap)",
+          "Tablica MFT"
+        ],
+        "ans": 0,
+        "exp": "Stos (Stack) przechowuje ramki wywołań funkcji, zmienne lokalne oraz adres powrotu (return address)."
+      }
+    },
+    {
+      "id": 2,
+      "moduleId": 1,
+      "en": {
+        "q": "What security principle prevents a memory page from being simultaneously writable and executable?",
+        "opts": [
+          "W^X (Write XOR Execute / DEP)",
+          "ARP Spoofing",
+          "DHCP Snooping",
+          "DNSSEC"
+        ],
+        "ans": 0,
+        "exp": "W^X (implemented via DEP/NX) ensures memory pages are either writable (data) or executable (code), never both."
+      },
+      "pl": {
+        "q": "Jaka zasada bezpieczeństwa zapobiega jednoczesnemu prawu zapisu i wykonywania kodu na tej samej stronie pamięci?",
+        "opts": [
+          "W^X (Write XOR Execute / DEP)",
+          "ARP Spoofing",
+          "DHCP Snooping",
+          "DNSSEC"
+        ],
+        "ans": 0,
+        "exp": "Zasada W^X (realizowana przez DEP/NX) sprawia, że strona pamięci jest albo zapisywalna, albo wykonywalna — nigdy naraz."
+      }
+    },
+    {
+      "id": 3,
+      "moduleId": 1,
+      "en": {
+        "q": "What is the key architectural difference between a Virtual Machine and a Docker container?",
+        "opts": [
+          "A VM runs its own guest OS kernel, while containers share the host OS kernel",
+          "Containers require hardware hypervisors while VMs do not",
+          "VMs cannot use virtual networks",
+          "Containers always provide stronger kernel isolation than VMs"
+        ],
+        "ans": 0,
+        "exp": "VMs virtualize hardware and boot a full guest kernel; containers isolate user-space processes via namespaces/cgroups on the shared host kernel."
+      },
+      "pl": {
+        "q": "Jaka jest główna różnica architektoniczna między maszyną wirtualną (VM) a kontenerem Docker?",
+        "opts": [
+          "VM uruchamia własne jądro systemu gościa, a kontenery współdzielą jądro hosta",
+          "Kontenery wymagają hipernadzorcy sprzętowego, a VM nie",
+          "VM nie obsługują sieci wirtualnych",
+          "Kontenery zapewniają zawsze silniejszą izolację jądra niż VM"
+        ],
+        "ans": 0,
+        "exp": "Maszyna wirtualna uruchamia własny system operacyjny i jądro, natomiast kontenery izolują procesy na wspólnym jądrze hosta (namespaces i cgroups)."
+      }
+    },
+    {
+      "id": 4,
+      "moduleId": 1,
+      "en": {
+        "q": "What do the magic bytes `4D 5A` (`MZ`) at the beginning of a file indicate?",
+        "opts": [
+          "A Windows PE executable (.exe / .dll)",
+          "A Linux ELF binary",
+          "A gzip archive",
+          "A PNG image"
+        ],
+        "ans": 0,
+        "exp": "`MZ` (0x4D 0x5A) is the DOS/PE header signature for Windows executables and libraries."
+      },
+      "pl": {
+        "q": "Na co wskazują bajty magiczne `4D 5A` (`MZ`) na początku pliku?",
+        "opts": [
+          "Plik wykonywalny Windows PE (.exe / .dll)",
+          "Plik binarny Linux ELF",
+          "Archiwum gzip",
+          "Obraz PNG"
+        ],
+        "ans": 0,
+        "exp": "`MZ` (0x4D 0x5A) to sygnatura nagłówka plików wykonywalnych i bibliotek Windows PE."
+      }
+    },
+    {
+      "id": 5,
+      "moduleId": 1,
+      "en": {
+        "q": "What does the Sticky Bit on `/tmp` in Linux enforce?",
+        "opts": [
+          "Users can only delete or rename files they own inside that directory",
+          "Every file runs as root",
+          "Files cannot be read by anyone",
+          "Files are automatically encrypted"
+        ],
+        "ans": 0,
+        "exp": "The Sticky Bit prevents users from deleting other users' files in shared directories like `/tmp`."
+      },
+      "pl": {
+        "q": "Co wymusza bit specjalny Sticky Bit na katalogu `/tmp` w Linuxie?",
+        "opts": [
+          "Użytkownik może usunąć lub zmienić nazwę tylko własnych plików w tym katalogu",
+          "Każdy plik uruchamia się jako root",
+          "Nikt nie może odczytać plików",
+          "Pliki są automatycznie szyfrowane"
+        ],
+        "ans": 0,
+        "exp": "Sticky Bit chroni pliki użytkowników we współdzielonych katalogach takich jak `/tmp` przed skasowaniem przez inne konta."
+      }
+    },
+    {
+      "id": 6,
+      "moduleId": 2,
+      "en": {
+        "q": "Which protocol resolves an IPv4 address to a physical 48-bit MAC address on a local LAN?",
+        "opts": [
+          "ARP",
+          "DNS",
+          "BGP",
+          "SNMP"
+        ],
+        "ans": 0,
+        "exp": "ARP (Address Resolution Protocol) maps Layer 3 IPv4 addresses to Layer 2 MAC addresses within a local broadcast domain."
+      },
+      "pl": {
+        "q": "Który protokół tłumaczy adres IPv4 na fizyczny 48-bitowy adres MAC w sieci lokalnej LAN?",
+        "opts": [
+          "ARP",
+          "DNS",
+          "BGP",
+          "SNMP"
+        ],
+        "ans": 0,
+        "exp": "ARP (Address Resolution Protocol) mapuje adresy IPv4 (warstwa 3) na adresy MAC (warstwa 2) w sieci lokalnej."
+      }
+    },
+    {
+      "id": 7,
+      "moduleId": 2,
+      "en": {
+        "q": "How many usable host IPv4 addresses exist in a `/24` (`255.255.255.0`) subnet?",
+        "opts": [
+          "254",
+          "256",
+          "128",
+          "512"
+        ],
+        "ans": 0,
+        "exp": "2^8 = 256 total addresses, minus 1 network address and 1 broadcast address = 254 usable host addresses."
+      },
+      "pl": {
+        "q": "Ile użytecznych adresów hostów IPv4 mieści się w podsieci `/24` (`255.255.255.0`)?",
+        "opts": [
+          "254",
+          "256",
+          "128",
+          "512"
+        ],
+        "ans": 0,
+        "exp": "2^8 = 256 adresów łącznie, minus 1 adres sieci i 1 adres rozgłoszeniowy = 254 użyteczne adresy hostów."
+      }
+    },
+    {
+      "id": 8,
+      "moduleId": 2,
+      "en": {
+        "q": "What is the exact sequence of flags in a TCP 3-Way Handshake?",
+        "opts": [
+          "SYN → SYN-ACK → ACK",
+          "SYN → ACK → FIN",
+          "ACK → SYN → RST",
+          "HELLO → ACK → DATA"
+        ],
+        "ans": 0,
+        "exp": "TCP establishes a connection via SYN (client), SYN-ACK (server), and ACK (client)."
+      },
+      "pl": {
+        "q": "Jaka jest dokładna kolejność flag podczas nawiązywania połączenia TCP (3-Way Handshake)?",
+        "opts": [
+          "SYN → SYN-ACK → ACK",
+          "SYN → ACK → FIN",
+          "ACK → SYN → RST",
+          "HELLO → ACK → DATA"
+        ],
+        "ans": 0,
+        "exp": "Połączenie TCP otwiera się sekwencją SYN (klient) → SYN-ACK (serwer) → ACK (klient)."
+      }
+    },
+    {
+      "id": 9,
+      "moduleId": 2,
+      "en": {
+        "q": "Which port and protocol are used by SMB file sharing on modern Windows networks?",
+        "opts": [
+          "TCP 445",
+          "UDP 53",
+          "TCP 22",
+          "UDP 161"
+        ],
+        "ans": 0,
+        "exp": "Modern SMB (Server Message Block) operates directly over TCP port 445."
+      },
+      "pl": {
+        "q": "Który port i protokół obsługuje nowoczesne udostępnianie plików SMB w sieciach Windows?",
+        "opts": [
+          "TCP 445",
+          "UDP 53",
+          "TCP 22",
+          "UDP 161"
+        ],
+        "ans": 0,
+        "exp": "Nowoczesny protokół SMB działa bezpośrednio na porcie TCP 445."
+      }
+    },
+    {
+      "id": 10,
+      "moduleId": 2,
+      "en": {
+        "q": "Which DNS record type stores SPF, DKIM, and DMARC policies?",
+        "opts": [
+          "TXT",
+          "MX",
+          "PTR",
+          "AAAA"
+        ],
+        "ans": 0,
+        "exp": "TXT records hold arbitrary text strings used for domain verification and email security policies (SPF, DKIM, DMARC)."
+      },
+      "pl": {
+        "q": "Który typ rekordu DNS przechowuje polityki SPF, DKIM oraz DMARC?",
+        "opts": [
+          "TXT",
+          "MX",
+          "PTR",
+          "AAAA"
+        ],
+        "ans": 0,
+        "exp": "Rekordy TXT przechowują dane tekstowe wykorzystywane m.in. do publikacji rekordów SPF, DKIM i DMARC."
+      }
+    },
+    {
+      "id": 11,
+      "moduleId": 2,
+      "en": {
+        "q": "Which cookie attribute prevents client-side JavaScript from reading the cookie via `document.cookie`?",
+        "opts": [
+          "HttpOnly",
+          "Secure",
+          "Domain",
+          "Max-Age"
+        ],
+        "ans": 0,
+        "exp": "`HttpOnly` blocks JavaScript access to cookies, helping protect session identifiers from XSS theft."
+      },
+      "pl": {
+        "q": "Który atrybut ciasteczka blokuje możliwość jego odczytu przez JavaScript (`document.cookie`)?",
+        "opts": [
+          "HttpOnly",
+          "Secure",
+          "Domain",
+          "Max-Age"
+        ],
+        "ans": 0,
+        "exp": "Flaga `HttpOnly` uniemożliwia odczyt ciasteczka z poziomu JavaScriptu, chroniąc sesję przed kradzieżą w razie XSS."
+      }
+    },
+    {
+      "id": 12,
+      "moduleId": 2,
+      "en": {
+        "q": "What does it mean if a server service is bound to `0.0.0.0:3306`?",
+        "opts": [
+          "It listens on all available IPv4 network interfaces",
+          "It is only reachable from localhost",
+          "The port is closed by the kernel",
+          "It uses IPv6 exclusively"
+        ],
+        "ans": 0,
+        "exp": "`0.0.0.0` is the wildcard IPv4 address meaning the service accepts traffic arriving on every network interface."
+      },
+      "pl": {
+        "q": "Co oznacza, że usługa na serwerze nasłuchuje na adresie `0.0.0.0:3306`?",
+        "opts": [
+          "Nasłuchuje na wszystkich dostępnych interfejsach sieciowych IPv4",
+          "Jest dostępna wyłącznie lokalnie (localhost)",
+          "Port jest zamknięty przez jądro",
+          "Używa wyłącznie IPv6"
+        ],
+        "ans": 0,
+        "exp": "`0.0.0.0` oznacza nasłuchiwanie na każdym interfejsie sieciowym IPv4 maszyny."
+      }
+    },
+    {
+      "id": 13,
+      "moduleId": 2,
+      "en": {
+        "q": "Which port is used by LDAPS (LDAP over TLS)?",
+        "opts": [
+          "TCP 636",
+          "TCP 389",
+          "TCP 88",
+          "UDP 67"
+        ],
+        "ans": 0,
+        "exp": "TCP 636 is standard LDAPS (encrypted), whereas TCP 389 is unencrypted LDAP (unless upgraded via StartTLS)."
+      },
+      "pl": {
+        "q": "Który port obsługuje szyfrowany protokół LDAPS (LDAP po TLS)?",
+        "opts": [
+          "TCP 636",
+          "TCP 389",
+          "TCP 88",
+          "UDP 67"
+        ],
+        "ans": 0,
+        "exp": "Port TCP 636 to szyfrowany LDAPS, natomiast TCP 389 to klasyczny LDAP bez szyfrowania."
+      }
+    },
+    {
+      "id": 14,
+      "moduleId": 2,
+      "en": {
+        "q": "Which switch feature defends against rogue DHCP servers on a local network?",
+        "opts": [
+          "DHCP Snooping",
+          "Port Mirroring (SPAN)",
+          "Split Tunneling",
+          "NAT Overload"
+        ],
+        "ans": 0,
+        "exp": "DHCP Snooping designates trusted uplink ports and blocks DHCP Offer/ACK messages coming from untrusted client ports."
+      },
+      "pl": {
+        "q": "Jaka funkcja przełącznika sieciowego chroni przed fałszywymi serwerami DHCP w sieci lokalnej?",
+        "opts": [
+          "DHCP Snooping",
+          "Port Mirroring (SPAN)",
+          "Split Tunneling",
+          "NAT Overload"
+        ],
+        "ans": 0,
+        "exp": "DHCP Snooping rozróżnia porty zaufane i niezaufane, blokując odpowiedzi serwerów DHCP z portów klienckich."
+      }
+    },
+    {
+      "id": 15,
+      "moduleId": 2,
+      "en": {
+        "q": "Which command on Linux shows listening sockets along with the process name and PID?",
+        "opts": [
+          "ss -tulnp",
+          "df -h",
+          "chmod +x",
+          "dig +trace"
+        ],
+        "ans": 0,
+        "exp": "`ss -tulnp` lists TCP (`-t`), UDP (`-u`), listening (`-l`), numeric (`-n`), and process info (`-p`)."
+      },
+      "pl": {
+        "q": "Które polecenie w Linuxie pokazuje nasłuchujące gniazda sieciowe wraz z nazwą procesu i PID?",
+        "opts": [
+          "ss -tulnp",
+          "df -h",
+          "chmod +x",
+          "dig +trace"
+        ],
+        "ans": 0,
+        "exp": "`ss -tulnp` wyświetla gniazda TCP (`-t`), UDP (`-u`), nasłuchujące (`-l`), numerycznie (`-n`) i z procesem (`-p`)."
+      }
+    },
+    {
+      "id": 16,
+      "moduleId": 2,
+      "en": {
+        "q": "Why should RDP (TCP 3389) never be exposed directly to the public internet?",
+        "opts": [
+          "It exposes remote login directly to brute-force attacks and pre-auth vulnerabilities",
+          "RDP does not support encryption",
+          "RDP only works on port 80",
+          "RDP disables Windows Firewall"
+        ],
+        "ans": 0,
+        "exp": "Direct internet-facing RDP is a top initial access vector for ransomware via credential brute-forcing or protocol flaws; always place it behind VPN/Gateway + MFA."
+      },
+      "pl": {
+        "q": "Dlaczego portu RDP (TCP 3389) nie należy wystawiać bezpośrednio do publicznego internetu?",
+        "opts": [
+          "Wystawia ekran logowania bezpośrednio na ataki siłowe i podatności",
+          "RDP w ogóle nie obsługuje szyfrowania",
+          "RDP działa tylko na porcie 80",
+          "RDP wyłącza zaporę Windows"
+        ],
+        "ans": 0,
+        "exp": "Bezpośredni RDP w internecie to jeden z głównych wektorów wejścia grup ransomware; zawsze należy go chronić przez VPN/bramę oraz MFA."
+      }
+    },
+    {
+      "id": 17,
+      "moduleId": 1,
+      "en": {
+        "q": "Which IPv4 address block belongs to the RFC 1918 private address space?",
+        "opts": [
+          "172.16.0.0/12",
+          "8.8.8.0/24",
+          "1.1.1.0/24",
+          "172.32.0.0/16"
+        ],
+        "ans": 0,
+        "exp": "`172.16.0.0/12` covers `172.16.0.0` through `172.31.255.255`. Note that `172.32.0.0` is public!"
+      },
+      "pl": {
+        "q": "Która pula adresów IPv4 należy do prywatnej przestrzeni adresowej RFC 1918?",
+        "opts": [
+          "172.16.0.0/12",
+          "8.8.8.0/24",
+          "1.1.1.0/24",
+          "172.32.0.0/16"
+        ],
+        "ans": 0,
+        "exp": "`172.16.0.0/12` obejmuje zakres od `172.16.0.0` do `172.31.255.255`. Uwaga: `172.32.0.0` to już adres publiczny!"
+      }
+    },
+    {
+      "id": 18,
+      "moduleId": 2,
+      "en": {
+        "q": "Which SNMP version provides both message authentication and payload encryption?",
+        "opts": [
+          "SNMPv3 (authPriv)",
+          "SNMPv1",
+          "SNMPv2c",
+          "SNMP-Broadcast"
+        ],
+        "ans": 0,
+        "exp": "SNMPv1 and SNMPv2c send community strings in cleartext; SNMPv3 (`authPriv`) adds user authentication and encryption."
+      },
+      "pl": {
+        "q": "Która wersja protokołu SNMP zapewnia jednocześnie uwierzytelnianie oraz szyfrowanie przesyłanych danych?",
+        "opts": [
+          "SNMPv3 (authPriv)",
+          "SNMPv1",
+          "SNMPv2c",
+          "SNMP-Broadcast"
+        ],
+        "ans": 0,
+        "exp": "SNMPv1 i SNMPv2c przesyłają hasła (community strings) otwartym tekstem; dopiero SNMPv3 (`authPriv`) szyfruje ruch."
+      }
+    },
+    {
+      "id": 19,
+      "moduleId": 1,
+      "en": {
+        "q": "What is a TOCTOU (Time-of-Check to Time-of-Use) vulnerability?",
+        "opts": [
+          "A race condition where a resource changes between security validation and actual use",
+          "A certificate expiration error",
+          "A DNS cache timeout",
+          "A weak Wi-Fi password"
+        ],
+        "ans": 0,
+        "exp": "TOCTOU occurs when an attacker alters a file, symlink, or state after the program checks permissions but before it acts on the resource."
+      },
+      "pl": {
+        "q": "Czym jest podatność typu TOCTOU (Time-of-Check to Time-of-Use)?",
+        "opts": [
+          "Wyścigiem (race condition), w którym zasób zmienia się między sprawdzeniem a użyciem",
+          "Błędem wygasłego certyfikatu",
+          "Wygaśnięciem pamięci podręcznej DNS",
+          "Słabym hasłem Wi-Fi"
+        ],
+        "ans": 0,
+        "exp": "TOCTOU zachodzi, gdy stan zasobu (np. pliku lub dowiązania) zostanie zmieniony już po weryfikacji uprawnień, ale tuż przed wykonaniem operacji."
+      }
+    },
+    {
+      "id": 20,
+      "moduleId": 2,
+      "en": {
+        "q": "Which HTTP status code indicates that the user is authenticated, but lacks permission to access the resource?",
+        "opts": [
+          "403 Forbidden",
+          "401 Unauthorized",
+          "404 Not Found",
+          "302 Found"
+        ],
+        "ans": 0,
+        "exp": "`401` means unauthenticated (identity unknown/invalid), whereas `403 Forbidden` means the server knows who you are, but authorization failed."
+      },
+      "pl": {
+        "q": "Który kod odpowiedzi HTTP oznacza, że użytkownik jest uwierzytelniony, ale nie ma uprawnień do danego zasobu?",
+        "opts": [
+          "403 Forbidden",
+          "401 Unauthorized",
+          "404 Not Found",
+          "302 Found"
+        ],
+        "ans": 0,
+        "exp": "`401` oznacza brak poprawnego uwierzytelnienia, natomiast `403 Forbidden` oznacza odmowę autoryzacji mimo rozpoznanej tożsamości."
+      }
+    }
+  ]
+};
